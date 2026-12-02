@@ -421,9 +421,10 @@ const AnnouncementsPanel = ({ height = 320 }) => {
 
   const trackRef = useRef(null);
   const containerRef = useRef(null);
-  const posRef = useRef(0);
-  const rafRef = useRef(null);
-  const [paused, setPaused] = useState(false);
+  const posYRef  = useRef(0);
+  const posXRef  = useRef(0);
+  const rafRef   = useRef(null);
+  const hoverRef = useRef(false);
 
   /* Show "read zero" popup after 10 interactions — only once */
   const [zeroPopup, setZeroPopup] = useState(false);
@@ -434,24 +435,39 @@ const AnnouncementsPanel = ({ height = 320 }) => {
     }
   }, [interactions, popupSeen, setPopupSeen]);
 
-  /* rAF scroll */
+  /* rAF scroll — vertical normally, vertical + horizontal at 10× on hover */
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
-    const totalH = track.scrollHeight / 2;
-    const speed = 0.6 + level * 0.15;
+
+    const BASE_SPEED = 0.6 + level * 0.15;
+    const HOVER_MULTIPLIER = 10;
 
     const step = () => {
-      if (!paused) {
-        posRef.current += speed;
-        if (posRef.current >= totalH) posRef.current = 0;
-        track.style.transform = `translateY(-${posRef.current}px)`;
+      const isHovering = hoverRef.current;
+      const speedY = isHovering ? BASE_SPEED * HOVER_MULTIPLIER : BASE_SPEED;
+      const speedX = isHovering ? BASE_SPEED * HOVER_MULTIPLIER : 0;
+
+      const totalH = track.scrollHeight / 2;
+      const totalW = track.scrollWidth  / 2;
+
+      posYRef.current += speedY;
+      if (posYRef.current >= totalH) posYRef.current = 0;
+
+      if (isHovering) {
+        posXRef.current += speedX;
+        if (posXRef.current >= totalW) posXRef.current = 0;
+      } else {
+        // drift back to 0 when not hovering
+        posXRef.current = Math.max(0, posXRef.current - speedY * 2);
       }
+
+      track.style.transform = `translate(-${posXRef.current}px, -${posYRef.current}px)`;
       rafRef.current = requestAnimationFrame(step);
     };
     rafRef.current = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafRef.current);
-  }, [paused, level]);
+  }, [level]);
 
   /* Modal state */
   const [activeItem, setActiveItem] = useState(null);
@@ -527,10 +543,10 @@ const AnnouncementsPanel = ({ height = 320 }) => {
           ref={containerRef}
           className="annc-list"
           style={{ overflow: 'hidden', flex: 1 }}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onMouseEnter={() => { hoverRef.current = true; bump(); }}
+          onMouseLeave={() => { hoverRef.current = false; }}
         >
-          <div ref={trackRef}>
+          <div ref={trackRef} style={{ display: 'inline-block', minWidth: '200%' }}>
             {doubled.map((item, i) => (
               <div
                 key={i}

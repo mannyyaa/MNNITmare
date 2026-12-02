@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 
 const TopBar = () => {
-  const [fontSize, setFontSize] = useState(13);
+  const [mode, setMode] = useState('normal');
 
-  const changeFontSize = (delta) => {
-    const newSize = Math.max(11, Math.min(18, fontSize + delta));
-    setFontSize(newSize);
-    document.body.style.fontSize = newSize + 'px';
-  };
-
-  const resetFontSize = () => {
-    setFontSize(13);
-    document.body.style.fontSize = '13px';
+  const changeFontSize = (m) => {
+    setMode(m);
+    const root = document.getElementById('root');
+    if (!root) return;
+    if (m === 'small')  root.style.zoom = '0.25';  // comically tiny
+    if (m === 'normal') root.style.zoom = '1';      // back to normal
+    if (m === 'large')  root.style.zoom = '3.5';    // absurdly huge
   };
 
   return (
@@ -30,7 +28,7 @@ const TopBar = () => {
         <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
           <span style={{ color: '#ccc', fontSize: '11px' }}>Font Size:</span>
           <button
-            onClick={() => changeFontSize(-1)}
+            onClick={() => changeFontSize('small')}
             style={{
               background: '#fff',
               color: '#003580',
@@ -44,7 +42,7 @@ const TopBar = () => {
             title="Decrease font size"
           >A-</button>
           <button
-            onClick={resetFontSize}
+            onClick={() => changeFontSize('normal')}
             style={{
               background: '#fff',
               color: '#003580',
@@ -58,7 +56,7 @@ const TopBar = () => {
             title="Normal font size"
           >A</button>
           <button
-            onClick={() => changeFontSize(1)}
+            onClick={() => changeFontSize('large')}
             style={{
               background: '#fff',
               color: '#003580',
