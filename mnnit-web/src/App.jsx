@@ -11,6 +11,7 @@ import Contact from './pages/Contact.jsx';
 import AcademicCalendar from './pages/AcademicCalendar.jsx';
 import AcademicPortal from './pages/AcademicPortal.jsx';
 import AnnouncementsPage from './pages/AnnouncementsPage.jsx';
+import LibraryPage from './pages/LibraryPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -37,6 +38,7 @@ function App() {
 
         {/* Facilities */}
         <Route path="/facilities" element={<PlaceholderPage title="Facilities" />} />
+        <Route path="/facilities/library" element={<LibraryPage />} />
         <Route path="/facilities/*" element={<PlaceholderPage />} />
 
         {/* Research (sub-pages still routable) */}
