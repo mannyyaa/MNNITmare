@@ -424,3 +424,54 @@
   color: #666;
   border-bottom: 1px solid #cce;
 }
+
+/* ══════════════════════════════════════════════════════════
+   CHAOS DEPARTMENT SECTION — intentionally terrible styles
+   Scoped entirely to .chaos-* classes and the dept dropdown.
+   Does NOT affect any other nav item or page.
+   ══════════════════════════════════════════════════════════ */
+
+@keyframes rainbow-shift {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes blink-chaos {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Scrollbars inside chaos Engineering submenu — always visible & ugly */
+.chaos-eng-menu::-webkit-scrollbar {
+  width: 10px;
+  background: #00ff00;
+}
+.chaos-eng-menu::-webkit-scrollbar-thumb {
+  background: #ff00ff;
+  border: 2px solid #ffff00;
+}
+.chaos-eng-sub::-webkit-scrollbar {
+  width: 8px;
+  background: #ff00ff;
+}
+.chaos-eng-sub::-webkit-scrollbar-thumb {
+  background: #00ff00;
+}
+
+/* Dept page chaos tab strip */
+.chaos-dept-tab {
+  transition: none !important;
+}
+.chaos-dept-tab:hover {
+  transform: translateY(-3px);
+}
+
+/* Keep chaos dropdown above everything */
+.chaos-dept-dropdown {
+  z-index: 1200;
+}

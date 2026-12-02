@@ -113,6 +113,19 @@ const Academics = () => {
               <strong>Academic Calendar 2026-27:</strong>{' '}
               <a href="#" style={{ color: '#003580' }}>Click here to download the Academic Calendar (PDF)</a>
             </div>
+
+            {/* Course Catalogue link */}
+            <div style={{ marginTop: '14px', background: '#fff0f0', border: '2px solid #cc0000', padding: '10px 14px', fontSize: '12px', color: '#5d0000', display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <span style={{ fontSize: '20px' }}>📚</span>
+              <span>
+                <strong>Course Catalogue (Chaos Edition):</strong>{' '}
+                <a href="/academic/courses" style={{ color: '#cc0000', fontWeight: 'bold' }}>
+                  Browse all courses →
+                </a>
+                {'  '}
+                <span style={{ fontSize: '10px', color: '#888' }}>(Warning: filters may not work as expected)</span>
+              </span>
+            </div>
           </div>
         </div>
       </div>

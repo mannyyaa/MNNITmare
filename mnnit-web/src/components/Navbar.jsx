@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import navigationData from '../data/navigation.js';
+import ChaosDeptDropdown from './ChaosDeptDropdown.jsx';
 
 /* ── Level-2 dropdown item (may have sub-dropdown) ─────── */
 const DropdownItem = ({ item }) => {
@@ -90,11 +91,15 @@ const NavItem = ({ item }) => {
       </Link>
 
       {open && item.children?.length > 0 && (
-        <div className="nav-dropdown">
-          {item.children.map(child => (
-            <DropdownItem key={child.path} item={child} />
-          ))}
-        </div>
+        item.label === 'Department'
+          ? <ChaosDeptDropdown />
+          : (
+            <div className="nav-dropdown">
+              {item.children.map(child => (
+                <DropdownItem key={child.path} item={child} />
+              ))}
+            </div>
+          )
       )}
     </div>
   );

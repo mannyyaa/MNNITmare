@@ -95,6 +95,7 @@ export const navigationData = [
       },
       { label: 'Academic Portal', path: '/academic-portal' },
       { label: 'Academic Calender', path: '/academic/calendar' },
+      { label: 'Course Catalogue', path: '/academic/courses' },
       { label: 'UG Programme', path: '/academic/ug' },
       { label: 'PG Programme', path: '/academic/pg' },
       { label: 'Doctoral Programmes', path: '/academic/phd' },

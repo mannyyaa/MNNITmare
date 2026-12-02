@@ -12,6 +12,7 @@ import AcademicCalendar from './pages/AcademicCalendar.jsx';
 import AcademicPortal from './pages/AcademicPortal.jsx';
 import AnnouncementsPage from './pages/AnnouncementsPage.jsx';
 import LibraryPage from './pages/LibraryPage.jsx';
+import ChaosCourses from './pages/ChaosCourses.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -30,6 +31,7 @@ function App() {
         {/* Academic */}
         <Route path="/academic" element={<Academics />} />
         <Route path="/academic/calendar" element={<AcademicCalendar />} />
+        <Route path="/academic/courses" element={<ChaosCourses />} />
         <Route path="/academic/*" element={<PlaceholderPage />} />
 
         {/* Department */}
