@@ -3,8 +3,12 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-/* ─────────────────────────────────────────────────────────────
-   Painful scroll interceptor
+/* Disable Tab key navigation */
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Tab') e.preventDefault();
+});
+
+
    Each wheel event is throttled to one per 600 ms and moves
    only 20 px. The page crawls no matter how fast you scroll.
 ───────────────────────────────────────────────────────────── */
