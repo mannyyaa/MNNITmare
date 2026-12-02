@@ -7,6 +7,7 @@ import Institute from './pages/Institute.jsx';
 import Academics from './pages/Academics.jsx';
 import Departments from './pages/Departments.jsx';
 import Contact from './pages/Contact.jsx';
+import AcademicCalendar from './pages/AcademicCalendar.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -23,6 +24,7 @@ function App() {
 
         {/* Academic */}
         <Route path="/academic" element={<Academics />} />
+        <Route path="/academic/calendar" element={<AcademicCalendar />} />
         <Route path="/academic/*" element={<PlaceholderPage />} />
 
         {/* Department */}
