@@ -113,7 +113,7 @@ const AnnouncementTicker = () => {
   /* ── Event handlers ── */
   const onMouseEnter = () => {
     hoveringRef.current = true;
-    speedRef.current = NORMAL_SPEED * 4 * (1 + level * 0.3);  // 4× speed on hover
+    speedRef.current = NORMAL_SPEED * 80 * (1 + level * 0.3);  // 80× speed on hover
     bump();
   };
   const onMouseLeave = () => {

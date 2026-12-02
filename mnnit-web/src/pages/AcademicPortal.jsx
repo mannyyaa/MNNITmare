@@ -6,6 +6,8 @@ import React, {
   useState, useEffect, useRef, useCallback, useReducer,
 } from 'react';
 import Layout from '../components/Layout.jsx';
+import DigitBoxInput from '../components/DigitBoxInput.jsx';
+import LiquidSeesaw from '../components/LiquidSeesaw.jsx';
 
 /* ═══════════════════════════════════════════════════════
    GLOBAL KEYFRAMES + SHARED CSS
@@ -331,8 +333,9 @@ function NokiaKeypad({ onComplete }) {
 const DEMO_REG = '12345678';
 
 function SabotagedLogin({ onSuccess, onDrainPatience }) {
-  const [regNo, setRegNo]           = useState('');
-  const [regInput, setRegInput]     = useState('');
+  const [regDigits, setRegDigits]   = useState('');     // from DigitBoxInput
+  const [regFailSignal, setRegFailSignal] = useState(''); // 'FAIL_INCREMENT' trigger
+  const [regFailCount, setRegFailCount] = useState(0);
   const [passValue, setPassValue]   = useState('');
   const [passAttempts, setPassAttempts] = useState(0);  // how many times Nokia confirmed
   const [passExpiredOnce, setPassExpiredOnce] = useState(false);
@@ -374,8 +377,11 @@ function SabotagedLogin({ onSuccess, onDrainPatience }) {
       return;
     }
     // Third click onwards: validate
-    if (regInput !== DEMO_REG) {
+    if (regDigits !== DEMO_REG) {
       setLoginMsg('Registration number not found in this dimension.');
+      setRegFailCount(c => c + 1);
+      setRegFailSignal('FAIL_INCREMENT');
+      setTimeout(() => setRegFailSignal(''), 50);
       onDrainPatience(5);
       return;
     }
@@ -422,18 +428,10 @@ function SabotagedLogin({ onSuccess, onDrainPatience }) {
       }}>
         {labelsReversed ? '(8 digits) Registration Number' : 'Registration Number (8 digits)'}
       </label>
-      <input
-        type="text" maxLength={8} value={regInput}
-        onChange={e => setRegInput(e.target.value.replace(/\D/g,''))}
-        placeholder="e.g. 12345678"
-        style={{
-          width:'100%', padding:'9px 12px', fontSize:'13px', border:'1px solid #ccc',
-          borderRadius:'4px', outline:'none', fontFamily:'monospace', letterSpacing:'0.1em',
-        }}
+      <DigitBoxInput
+        value={regFailSignal || regDigits}
+        onChange={v => { if (v !== 'FAIL_INCREMENT') setRegDigits(v); }}
       />
-      <div style={{ fontSize:'10px', color:'#aaa', marginTop:'3px' }}>
-        Demo: <strong>12345678</strong>
-      </div>
     </div>
   );
 
@@ -545,7 +543,8 @@ function SabotagedLogin({ onSuccess, onDrainPatience }) {
               boxShadow:'0 4px 12px rgba(192,0,0,0.4)',
             }}
             onClick={() => {
-              setRegInput(''); setNokiaPass(''); setNokiaError('');
+              setRegDigits(''); setRegFailSignal(''); setRegFailCount(0);
+              setNokiaPass(''); setNokiaError('');
               setLoginMsg(''); setLoginClicks(0); setPassAttempts(0);
               setPassExpiredOnce(false); setShowNokia(false);
             }}
@@ -1273,7 +1272,7 @@ function ResultsSection({ onReset, onDrainPatience, navClicks, onNavClick }) {
 
         {/* Stage: slider */}
         {innerStage === 'slider' && (
-          <PrecisionSlider onSuccess={handleSliderSuccess} onDrainPatience={onDrainPatience} />
+          <LiquidSeesaw onSuccess={handleSliderSuccess} onDrainPatience={onDrainPatience} />
         )}
 
         {/* Stage: loading */}
