@@ -1,5 +1,6 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { ChaosProvider } from './context/ChaosContext.jsx';
 
 // Pages
 import Home from './pages/Home.jsx';
@@ -9,13 +10,15 @@ import Departments from './pages/Departments.jsx';
 import Contact from './pages/Contact.jsx';
 import AcademicCalendar from './pages/AcademicCalendar.jsx';
 import AcademicPortal from './pages/AcademicPortal.jsx';
+import AnnouncementsPage from './pages/AnnouncementsPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <ChaosProvider>
+      <BrowserRouter>
+        <Routes>
         {/* Home */}
         <Route path="/" element={<Home />} />
 
@@ -43,11 +46,15 @@ function App() {
         {/* Academic Portal (nightmare) */}
         <Route path="/academic-portal" element={<AcademicPortal />} />
 
+        {/* Announcements nightmare */}
+        <Route path="/announcements" element={<AnnouncementsPage />} />
+
         {/* Contact */}
         <Route path="/contact" element={<Contact />} />
 
         {/* Misc */}
-        <Route path="/notices" element={<PlaceholderPage title="All Notices & Announcements" />} />
+        <Route path="/notices" element={<AnnouncementsPage />} />
+        <Route path="/announcements" element={<AnnouncementsPage />} />
         <Route path="/tenders" element={<PlaceholderPage title="Tenders" />} />
         <Route path="/news" element={<PlaceholderPage title="News & Events" />} />
         <Route path="/sitemap" element={<PlaceholderPage title="Sitemap" />} />
@@ -55,7 +62,8 @@ function App() {
         {/* 404 */}
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </BrowserRouter>
+      </BrowserRouter>
+    </ChaosProvider>
   );
 }
 
