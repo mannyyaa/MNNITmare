@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
-// Slides sourced from the live MNNIT server.
-// If images fail to load, a dark placeholder with the slide title is shown.
+// Place image files in public/images/slideshow/ and update the src paths below.
+// Example: '/images/slideshow/1.jpg' for a file at public/images/slideshow/1.jpg
 const slides = [
-  { title: '56th Annual Athletic Meet 2026',       src: 'https://www.mnnit.ac.in/images/newimages/slideshow/1.jpg' },
-  { title: 'Preventive Vigilance Campaign 2026',   src: 'https://www.mnnit.ac.in/images/newimages/slideshow/2.jpg' },
-  { title: 'International Day of Yoga 2026',       src: 'https://www.mnnit.ac.in/images/newimages/slideshow/3.jpg' },
-  { title: 'Certificate of Achievement',           src: 'https://www.mnnit.ac.in/images/newimages/slideshow/4.jpg' },
-  { title: 'Diamond Jubilee Underpass',            src: 'https://www.mnnit.ac.in/images/newimages/slideshow/5.jpg' },
-  { title: 'Convocation 2024',                     src: 'https://www.mnnit.ac.in/images/newimages/slideshow/6.jpg' },
+  { title: '56th Annual Athletic Meet 2026',       src: '/images/slideshow/1.jpg' },
+  { title: 'Preventive Vigilance Campaign 2026',   src: '/images/slideshow/2.jpg' },
+  { title: 'International Day of Yoga 2026',       src: '/images/slideshow/3.jpg' },
+  { title: 'Depressed Student in Confusion',       src: '/images/slideshow/4.jpeg' },
+  { title: 'Diamond Jubilee Underpass',            src: '/images/slideshow/5.jpg' },
+  { title: 'Nerdy Culture',                        src: '/images/slideshow/6.jpeg' },
 ];
 
 const HeroCarousel = ({ height = 320 }) => {
@@ -62,7 +62,7 @@ const HeroCarousel = ({ height = 320 }) => {
               src={s.src}
               alt={s.title}
               onError={() => handleError(idx)}
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', background: '#0d1f2d' }}
             />
           )}
         </div>
