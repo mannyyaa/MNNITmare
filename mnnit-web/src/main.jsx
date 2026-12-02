@@ -9,7 +9,7 @@ import App from './App.jsx'
    only 20 px. The page crawls no matter how fast you scroll.
 ───────────────────────────────────────────────────────────── */
 const TINY_STEP   = 20;   // px per allowed scroll event
-const THROTTLE_MS = 300git a;  // ms lockout after each step
+const THROTTLE_MS = 300;  // ms lockout after each step
 
 let lastScrollTime = 0;
 
