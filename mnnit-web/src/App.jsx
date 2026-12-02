@@ -8,6 +8,7 @@ import Academics from './pages/Academics.jsx';
 import Departments from './pages/Departments.jsx';
 import Contact from './pages/Contact.jsx';
 import AcademicCalendar from './pages/AcademicCalendar.jsx';
+import AcademicPortal from './pages/AcademicPortal.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 
@@ -38,6 +39,9 @@ function App() {
         {/* Research (sub-pages still routable) */}
         <Route path="/research" element={<PlaceholderPage title="Research Centers" />} />
         <Route path="/research/*" element={<PlaceholderPage />} />
+
+        {/* Academic Portal (nightmare) */}
+        <Route path="/academic-portal" element={<AcademicPortal />} />
 
         {/* Contact */}
         <Route path="/contact" element={<Contact />} />

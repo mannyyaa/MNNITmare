@@ -93,7 +93,7 @@ export const navigationData = [
           { label: 'Minutes', path: '/academic/senate/minutes' },
         ],
       },
-      { label: 'Academic Portal', path: '/academic/portal' },
+      { label: 'Academic Portal', path: '/academic-portal' },
       { label: 'Academic Calender', path: '/academic/calendar' },
       { label: 'UG Programme', path: '/academic/ug' },
       { label: 'PG Programme', path: '/academic/pg' },
