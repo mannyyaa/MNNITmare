@@ -4,11 +4,11 @@ import React, { useState, useEffect, useCallback } from 'react';
 // Example: '/images/slideshow/1.jpg' for a file at public/images/slideshow/1.jpg
 const slides = [
   { title: '56th Annual Athletic Meet 2026',       src: '/images/slideshow/1.jpg' },
-  { title: 'Preventive Vigilance Campaign 2026',   src: '/images/slideshow/2.jpg' },
-  { title: 'International Day of Yoga 2026',       src: '/images/slideshow/3.jpg' },
   { title: 'Depressed Student in Confusion',       src: '/images/slideshow/4.jpeg' },
+  { title: 'Preventive Vigilance Campaign 2026',   src: '/images/slideshow/2.jpg' },
+  { title: 'Nerdy Culture',                        src: '/images/slideshow/6.jpeg' },/*  */
+  { title: 'International Day of Yoga 2026',       src: '/images/slideshow/3.jpg' },
   { title: 'Diamond Jubilee Underpass',            src: '/images/slideshow/5.jpg' },
-  { title: 'Nerdy Culture',                        src: '/images/slideshow/6.jpeg' },
 ];
 
 const HeroCarousel = ({ height = 320 }) => {
