@@ -1,47 +1,15 @@
-import React from 'react';
+﻿import React from 'react';
 import Layout from '../components/Layout.jsx';
 import { Link } from 'react-router-dom';
+import ShufflingSidebar from '../components/ShufflingSidebar.jsx';
 
-const SidebarLinks = () => (
-  <div style={{ width: '200px', flexShrink: 0 }}>
-    <div style={{ border: '1px solid #ccc' }}>
-      <div className="section-heading">Institute</div>
-      <div>
-        {[
-          ['About Us', '/institute/about'],
-          ['About City', '/institute/city'],
-          ['Vision & Mission', '/institute/vision'],
-          ['Administration', '/institute/administration'],
-          ['Visitor', '/institute/administration/visitor'],
-          ['NIT Council', '/institute/administration/nit-council'],
-          ['Board Of Governors', '/institute/administration/bog'],
-          ['Chairperson', '/institute/administration/chairperson'],
-          ['Director', '/institute/administration/director'],
-          ['Deans', '/institute/administration/deans'],
-          ['Head Of Departments', '/institute/administration/hods'],
-          ['Office Administration', '/institute/administration/office'],
-          ['IPR Cell', '/institute/administration/ipr'],
-          ['CVO', '/institute/administration/cvo'],
-          ['Documents', '/institute/documents'],
-          ['Photo Gallery', '/institute/gallery'],
-          ['Video Gallery', '/institute/videos'],
-          ['Interviews', '/institute/interviews'],
-        ].map(([label, path], i) => (
-          <div key={i} className="quick-link-item">
-            <Link to={path} style={{ color: '#003580', fontSize: '12px' }}>{label}</Link>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
-);
 
 const Institute = () => {
   return (
     <Layout>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
         <div style={{ display: 'flex', gap: '16px' }}>
-          <SidebarLinks />
+          <ShufflingSidebar />
           <div style={{ flex: 1 }}>
             <div style={{ background: '#003580', color: '#fff', padding: '8px 12px', marginBottom: '16px' }}>
               <h1 style={{ margin: 0, fontSize: '16px' }}>About MNNIT Allahabad</h1>
@@ -123,3 +91,5 @@ const Institute = () => {
 };
 
 export default Institute;
+
+
