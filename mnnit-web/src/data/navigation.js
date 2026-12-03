@@ -30,28 +30,15 @@ export const navigationData = [
           {
             label: 'Board Of Governors',
             path: '/institute/administration/bog',
-            children: [
-              { label: 'Constitution', path: '/institute/administration/bog/constitution' },
-              { label: 'Minutes', path: '/institute/administration/bog/minutes' },
-            ],
           },
           {
             label: 'Finance Committee',
             path: '/institute/administration/finance',
-            children: [
-              { label: 'Constitution', path: '/institute/administration/finance/constitution' },
-              { label: 'Minutes', path: '/institute/administration/finance/minutes' },
-            ],
           },
           {
             label: 'Building Works Of Committee',
             path: '/institute/administration/bwc',
-            children: [
-              { label: 'Constitution', path: '/institute/administration/bwc/constitution' },
-              { label: 'Minutes', path: '/institute/administration/bwc/minutes' },
-            ],
           },
-          { label: 'Chairperson', path: '/institute/administration/chairperson' },
           { label: 'Director', path: '/institute/administration/director' },
           { label: 'Deans', path: '/institute/administration/deans' },
           { label: 'Head Of Departments', path: '/institute/administration/hods' },

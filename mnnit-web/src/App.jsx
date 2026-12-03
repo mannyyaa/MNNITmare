@@ -12,7 +12,21 @@ import AcademicCalendar from './pages/AcademicCalendar.jsx';
 import AcademicPortal from './pages/AcademicPortal.jsx';
 import AnnouncementsPage from './pages/AnnouncementsPage.jsx';
 import LibraryPage from './pages/LibraryPage.jsx';
+import AboutUs from './pages/AboutUs.jsx';
+import AboutCity from './pages/AboutCity.jsx';
+import VisionMission from './pages/VisionMission.jsx';
+import Visitor from './pages/Visitor.jsx';
+import NITCouncil from './pages/NITCouncil.jsx';
+import BoardOfGovernors from './pages/BoardOfGovernors.jsx';
+import FinanceCommittee from './pages/FinanceCommittee.jsx';
+import BuildingWorksCommittee from './pages/BuildingWorksCommittee.jsx';
+import Director from './pages/Director.jsx';
+import Deans from './pages/Deans.jsx';
+import HeadsOfDept from './pages/HeadsOfDept.jsx';
+import PhotoGallery from './pages/PhotoGallery.jsx';
+import VideoGallery from './pages/VideoGallery.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+
 import NotFound from './pages/NotFound.jsx';
 
 function App() {
@@ -25,6 +39,19 @@ function App() {
 
         {/* Institute */}
         <Route path="/institute" element={<Institute />} />
+        <Route path="/institute/about" element={<AboutUs />} />
+        <Route path="/institute/city" element={<AboutCity />} />
+        <Route path="/institute/vision" element={<VisionMission />} />
+        <Route path="/institute/administration/visitor" element={<Visitor />} />
+        <Route path="/institute/administration/nit-council" element={<NITCouncil />} />
+        <Route path="/institute/administration/bog" element={<BoardOfGovernors />} />
+        <Route path="/institute/administration/finance" element={<FinanceCommittee />} />
+        <Route path="/institute/administration/bwc" element={<BuildingWorksCommittee />} />
+        <Route path="/institute/administration/director" element={<Director />} />
+        <Route path="/institute/administration/deans" element={<Deans />} />
+        <Route path="/institute/administration/hods" element={<HeadsOfDept />} />
+        <Route path="/institute/gallery" element={<PhotoGallery />} />
+        <Route path="/institute/videos" element={<VideoGallery />} />
         <Route path="/institute/*" element={<PlaceholderPage />} />
 
         {/* Academic */}
