@@ -24,6 +24,7 @@ import Director from './pages/Director.jsx';
 import Deans from './pages/Deans.jsx';
 import HeadsOfDept from './pages/HeadsOfDept.jsx';
 import PhotoGallery from './pages/PhotoGallery.jsx';
+import VideoGallery from './pages/VideoGallery.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 
 import NotFound from './pages/NotFound.jsx';
@@ -50,6 +51,7 @@ function App() {
         <Route path="/institute/administration/deans" element={<Deans />} />
         <Route path="/institute/administration/hods" element={<HeadsOfDept />} />
         <Route path="/institute/gallery" element={<PhotoGallery />} />
+        <Route path="/institute/videos" element={<VideoGallery />} />
         <Route path="/institute/*" element={<PlaceholderPage />} />
 
         {/* Academic */}
