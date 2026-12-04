@@ -7,17 +7,13 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import Layout from '../components/Layout.jsx';
 import { Link } from 'react-router-dom';
 
-/* ─── FACILITY DATA (Cyber Library removed per request) ─── */
+/* ─── FACILITY DATA (removed: Cyber Library, CIR, IEEE, IGNOU, Transport) ─── */
 const FACILITIES = [
   { id:'library',    label:'Library',                      path:'/facilities/library',         char:'L', desc:'Central library with 1,00,000+ books, journals and digital resources. Open 8am–10pm on all days.' },
   { id:'cc',         label:'Computer Centre',              path:'/facilities/computer-centre', char:'C', desc:'State-of-the-art computing facility with high-speed internet, servers and 24x7 student access.' },
-  { id:'cir',        label:'CIR',                          path:'/facilities/cir',             char:'R', desc:'Central Instrumentation and Research facility with sophisticated equipment for research projects.' },
   { id:'health',     label:'Health Centre',                path:'/facilities/health',          char:'H', desc:'On-campus medical facility offering primary healthcare, emergency services and specialist visits.' },
   { id:'hostels',    label:'Hostels',                      path:'/facilities/hostels',         char:'D', isHostel:true, desc:'Separate hostel blocks for boys and girls with mess, Wi-Fi, sports and 24-hour security.' },
-  { id:'ieee',       label:'IEEE@MNNIT',                   path:'/facilities/ieee',            char:'I', desc:'Active IEEE student chapter organising workshops, hackathons and technical competitions.' },
-  { id:'ignou',      label:'IGNOU Study Center',           path:'/facilities/ignou',           char:'G', desc:'Affiliated IGNOU centre offering distance education programmes to students and working professionals.' },
   { id:'cdac',       label:'C-DAC',                        path:'/facilities/cdac',            char:'K', desc:'Centre for Development of Advanced Computing — research in HPC, AI and embedded systems.' },
-  { id:'transport',  label:'Transport',                    path:'/facilities/transport',       char:'T', desc:'Institute bus services connecting campus to major city locations. Routes revised each semester.' },
   { id:'banking',    label:'Banking',                      path:'/facilities/banking',         char:'B', desc:'On-campus bank branch and ATMs providing complete banking services to students and staff.' },
   { id:'canteen',    label:'Canteen',                      path:'/facilities/canteen',         char:'F', desc:'Multiple canteens and messes serving nutritious meals, snacks and beverages throughout the day.' },
   { id:'postoffice', label:'Post Office',                  path:'/facilities/post-office',     char:'P', desc:'Full-service post office providing postal, parcel and speed post services within the campus.' },

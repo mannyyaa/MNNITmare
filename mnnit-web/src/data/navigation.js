@@ -104,9 +104,7 @@ export const navigationData = [
     path: '/facilities',
     children: [
       { label: 'Library', path: '/facilities/library' },
-      { label: 'Cyber Library', path: '/facilities/cyber-library' },
       { label: 'Computer Centre', path: '/facilities/computer-centre' },
-      { label: 'CIR', path: '/facilities/cir' },
       { label: 'Health Centre', path: '/facilities/health' },
       {
         label: 'Hostels',
@@ -118,10 +116,7 @@ export const navigationData = [
         ],
       },
       { label: 'Executive Development Center', path: '/facilities/edc' },
-      { label: 'IEEE@MNNIT', path: '/facilities/ieee' },
-      { label: 'IGNOU Study Center', path: '/facilities/ignou' },
       { label: 'C-DAC', path: '/facilities/cdac' },
-      { label: 'Transport', path: '/facilities/transport' },
       { label: 'Banking', path: '/facilities/banking' },
       { label: 'Canteen', path: '/facilities/canteen' },
       { label: 'Post Office', path: '/facilities/post-office' },
