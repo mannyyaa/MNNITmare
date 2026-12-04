@@ -9,10 +9,11 @@
     <!-- Match the font used on original MNNIT site -->
     <style>
       /* Prevent flash of unstyled content */
-      html { background: #fff; }
+      html { background: #f2f2f2; }
     </style>
   </head>
   <body>
+    <div id="bg-flicker" style="position:fixed;inset:0;z-index:9998;background:transparent;pointer-events:none;mix-blend-mode:hard-light;opacity:0.75;"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
