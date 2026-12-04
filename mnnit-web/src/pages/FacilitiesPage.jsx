@@ -1,493 +1,683 @@
 /**
- * FacilitiesPage.jsx
- * ─────────────────────────────────────────────────────────────
- * Nokia Snake × MNNIT Facilities chaos page.
- *
- * Every facility card is a floating "pellet" that actively
- * flees the cursor. To read about a facility you must catch it
- * with the snake (or just click it after it settles near an edge).
- *
- * All facility names, paths and descriptions are real.
- * ─────────────────────────────────────────────────────────────
+ * FacilitiesPage.jsx — Nokia Snake parody, 2 lives only.
+ * Fail both → mockery screen → all facility info revealed anyway.
+ * Graphics are intentionally ugly retro pixel art.
  */
-import React, {
-  useState, useEffect, useRef, useCallback, useMemo,
-} from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import Layout from '../components/Layout.jsx';
 import { Link } from 'react-router-dom';
 
-/* ═══════════════════════════════════════════════════════════
-   REAL FACILITY DATA  (names & paths from navigation.js)
-═══════════════════════════════════════════════════════════ */
+/* ─── FACILITY DATA (Cyber Library removed per request) ─── */
 const FACILITIES = [
-  { id:'library',    label:'Library',                   path:'/facilities/library',         emoji:'📚', desc:'Central library with over 1,00,000 books, journals, digital resources and reading rooms. Open 8am–10pm.' },
-  { id:'cyber',      label:'Cyber Library',             path:'/facilities/cyber-library',   emoji:'💻', desc:'24-hour computer lab with high-speed internet access and digital academic databases.' },
-  { id:'cc',         label:'Computer Centre',           path:'/facilities/computer-centre', emoji:'🖥️', desc:'State-of-the-art computing facility supporting research and academic computing needs of the institute.' },
-  { id:'cir',        label:'CIR',                       path:'/facilities/cir',             emoji:'🔬', desc:'Central Instrumentation and Research facility housing sophisticated equipment for research projects.' },
-  { id:'health',     label:'Health Centre',             path:'/facilities/health',           emoji:'🏥', desc:'On-campus medical facility providing primary healthcare, emergency services and specialist consultations.' },
-  { id:'hostels',    label:'Hostels',                   path:'/facilities/hostels',          emoji:'🏠', desc:'Separate hostel complexes for boys and girls with modern amenities, mess facilities and 24-hour security.' },
-  { id:'edc',        label:'Executive Dev. Center',    path:'/facilities/edc',              emoji:'🏢', desc:'Professional development and corporate training centre offering executive education programmes.' },
-  { id:'ieee',       label:'IEEE@MNNIT',                path:'/facilities/ieee',             emoji:'⚡', desc:'Active IEEE student chapter organising technical events, workshops and competitions throughout the year.' },
-  { id:'ignou',      label:'IGNOU Study Center',        path:'/facilities/ignou',            emoji:'🎓', desc:'Affiliated IGNOU study centre offering distance education programmes to students and working professionals.' },
-  { id:'cdac',       label:'C-DAC',                     path:'/facilities/cdac',             emoji:'🔧', desc:'Centre for Development of Advanced Computing facility supporting research in advanced computing areas.' },
-  { id:'transport',  label:'Transport',                 path:'/facilities/transport',        emoji:'🚌', desc:'Institute bus services connecting campus to major city locations. Routes updated each semester.' },
-  { id:'banking',    label:'Banking',                   path:'/facilities/banking',          emoji:'🏦', desc:'On-campus bank branch and ATMs providing complete banking services to students, staff and faculty.' },
-  { id:'canteen',    label:'Canteen',                   path:'/facilities/canteen',          emoji:'🍽️', desc:'Multiple canteens and mess facilities serving nutritious meals, snacks and beverages throughout the day.' },
-  { id:'postoffice', label:'Post Office',               path:'/facilities/post-office',      emoji:'📮', desc:'Full-service post office providing postal, parcel and speed post services within the campus.' },
-  { id:'geodesy',    label:'Regional Centre for Geodesy', path:'/facilities/geodesy',        emoji:'🗺️', desc:'Regional centre for geodesy and geophysics supporting surveying and remote sensing research.' },
+  { id:'library',    label:'Library',                      path:'/facilities/library',         char:'L', desc:'Central library with 1,00,000+ books, journals and digital resources. Open 8am–10pm on all days.' },
+  { id:'cc',         label:'Computer Centre',              path:'/facilities/computer-centre', char:'C', desc:'State-of-the-art computing facility with high-speed internet, servers and 24x7 student access.' },
+  { id:'cir',        label:'CIR',                          path:'/facilities/cir',             char:'R', desc:'Central Instrumentation and Research facility with sophisticated equipment for research projects.' },
+  { id:'health',     label:'Health Centre',                path:'/facilities/health',          char:'H', desc:'On-campus medical facility offering primary healthcare, emergency services and specialist visits.' },
+  { id:'hostels',    label:'Hostels',                      path:'/facilities/hostels',         char:'D', isHostel:true, desc:'Separate hostel blocks for boys and girls with mess, Wi-Fi, sports and 24-hour security.' },
+  { id:'ieee',       label:'IEEE@MNNIT',                   path:'/facilities/ieee',            char:'I', desc:'Active IEEE student chapter organising workshops, hackathons and technical competitions.' },
+  { id:'ignou',      label:'IGNOU Study Center',           path:'/facilities/ignou',           char:'G', desc:'Affiliated IGNOU centre offering distance education programmes to students and working professionals.' },
+  { id:'cdac',       label:'C-DAC',                        path:'/facilities/cdac',            char:'K', desc:'Centre for Development of Advanced Computing — research in HPC, AI and embedded systems.' },
+  { id:'transport',  label:'Transport',                    path:'/facilities/transport',       char:'T', desc:'Institute bus services connecting campus to major city locations. Routes revised each semester.' },
+  { id:'banking',    label:'Banking',                      path:'/facilities/banking',         char:'B', desc:'On-campus bank branch and ATMs providing complete banking services to students and staff.' },
+  { id:'canteen',    label:'Canteen',                      path:'/facilities/canteen',         char:'F', desc:'Multiple canteens and messes serving nutritious meals, snacks and beverages throughout the day.' },
+  { id:'postoffice', label:'Post Office',                  path:'/facilities/post-office',     char:'P', desc:'Full-service post office providing postal, parcel and speed post services within the campus.' },
+  { id:'geodesy',    label:'Regional Center for Geodesy',  path:'/facilities/geodesy',         char:'E', desc:'Regional centre for geodesy and geophysics supporting surveying and remote sensing research.' },
 ];
 
-/* ═══════════════════════════════════════════════════════════
-   SNAKE GAME CONSTANTS
-═══════════════════════════════════════════════════════════ */
-const CELL  = 22;      // px per grid cell
-const COLS  = 28;
-const ROWS  = 22;
-const W     = COLS * CELL;
-const H     = ROWS * CELL;
-const TICK  = 130;     // ms per snake step
+/* ─── MOCKERY LINES (shown after 2 deaths) ─── */
+const MOCKERY = [
+  "lmaooo you died TWICE at snake. this is a NOKIA game bro 😭",
+  "even a 2001 Nokia 3310 is judging you rn",
+  "congratulations! you have officially failed a game designed for children",
+  "the snake was running AWAY from you and you STILL hit the wall",
+  "ok we give up. here's the info. please never play snake again 🙏",
+  "your ancestors who survived actual snakes are very disappointed",
+  "TWO. LIVES. and you wasted both. incredible.",
+];
+
+/* ─── SNAKE CONSTANTS ─── */
+const CELL = 18;
+const COLS = 24;
+const ROWS = 18;
+const W    = COLS * CELL;
+const H    = ROWS * CELL;
+const TICK = 160; // deliberately slow for extra pain
 
 const DIR = { UP:[0,-1], DOWN:[0,1], LEFT:[-1,0], RIGHT:[1,0] };
-
 function rnd(n) { return Math.floor(Math.random() * n); }
-function cellKey(x, y) { return `${x},${y}`; }
-
-/* pick a random empty cell */
-function randomCell(occupied) {
+function key(x,y) { return `${x},${y}`; }
+function randomCell(occ) {
   let x, y;
-  do { x = rnd(COLS); y = rnd(ROWS); } while (occupied.has(cellKey(x,y)));
-  return [x, y];
+  do { x = rnd(COLS); y = rnd(ROWS); } while (occ.has(key(x,y)));
+  return [x,y];
 }
 
-/* ═══════════════════════════════════════════════════════════
-   FLOATING LABEL COMPONENT (outside the snake arena, for fun)
-═══════════════════════════════════════════════════════════ */
-function FloatingLabel({ text, style }) {
-  const [pos, setPos] = useState({ x: Math.random() * 300, y: Math.random() * 60 });
-  const vel = useRef({ vx: (Math.random()-0.5)*0.6, vy: (Math.random()-0.5)*0.4 });
-  const rafRef = useRef(null);
-  const containerW = 340, containerH = 80;
+/* ─── CSS ─── */
+const CSS = `
+  @keyframes fac-blink   { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+  @keyframes fac-marquee { from{transform:translateX(100%)} to{transform:translateX(-100%)} }
+  @keyframes fac-pop     { 0%{transform:scale(0.4);opacity:0} 70%{transform:scale(1.08);opacity:1} 100%{transform:scale(1);opacity:1} }
+  @keyframes fac-shake   { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} }
+  @keyframes fac-scanline { 0%{top:0} 100%{top:100%} }
+  @keyframes fac-typewrite { from{width:0} to{width:100%} }
+  .fac-pixel-btn {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 3px outset #888;
+    padding: 6px 16px;
+    cursor: pointer;
+    image-rendering: pixelated;
+  }
+  .fac-pixel-btn:active { border-style: inset; }
+  /* ugly scanline effect on the screen */
+  .fac-screen::after {
+    content:'';
+    position:absolute; left:0; top:0; right:0; bottom:0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent, transparent 2px,
+      rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px
+    );
+    pointer-events:none; z-index:50;
+  }
+`;
 
-  useEffect(() => {
-    const animate = () => {
-      setPos(p => {
-        let nx = p.x + vel.current.vx;
-        let ny = p.y + vel.current.vy;
-        if (nx < 0 || nx > containerW - 80) { vel.current.vx *= -1; nx = Math.max(0, Math.min(containerW-80, nx)); }
-        if (ny < 0 || ny > containerH - 20) { vel.current.vy *= -1; ny = Math.max(0, Math.min(containerH-20, ny)); }
-        return { x: nx, y: ny };
-      });
-      rafRef.current = requestAnimationFrame(animate);
-    };
-    rafRef.current = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafRef.current);
-  }, []);
+/* ─── HOSTEL LUXURY BROCHURE MODAL ─── */
+const HOSTEL_AMENITIES = [
+  { icon:'📶', name:'Wi-Fi Connectivity',       truth:'Works between 3am–4am on alternate Tuesdays', star:1 },
+  { icon:'🍛', name:'World-Class Dining',        truth:'Dal + roti combo that has been consistent since 1961', star:2 },
+  { icon:'🚿', name:'Hot Water Facilities',      truth:'Hot water available for 20 mins every morning. If you wake up at 5am.', star:1 },
+  { icon:'🛏️', name:'Ergonomic Sleep System',   truth:'Iron bed with mattress of unknown origin. Very character-building.', star:2 },
+  { icon:'🪳', name:'Diverse Ecosystem',         truth:'You will never sleep alone. Many small friends included.', star:0 },
+  { icon:'💡', name:'24×7 Power Supply',         truth:'Power cuts every evening 6–8pm for "load management". Very zen.', star:1 },
+  { icon:'🚽', name:'Sanitation Excellence',     truth:'Shared bathrooms. Ratio of students to bathrooms: classified.', star:1 },
+  { icon:'🏋️', name:'Fitness Centre',           truth:'One pull-up bar in the corridor that everyone trips over.', star:2 },
+  { icon:'🔒', name:'24-Hour Security',          truth:'Guard sleeps, but the dog is very alert.', star:3 },
+  { icon:'🌳', name:'Lush Green Surroundings',   truth:'Actually true. The campus is genuinely beautiful outside.', star:5 },
+];
 
+function StarRating({ count }) {
   return (
-    <span style={{ position:'absolute', left:pos.x, top:pos.y, whiteSpace:'nowrap', pointerEvents:'none', ...style }}>
-      {text}
+    <span>
+      {Array.from({length:5},(_,i)=>(
+        <span key={i} style={{ color: i < count ? '#f5a623' : '#333', fontSize:12 }}>★</span>
+      ))}
     </span>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════
-   DETAIL MODAL
-═══════════════════════════════════════════════════════════ */
-function DetailModal({ facility, onClose }) {
+function HostelModal({ onClose }) {
+  const [activeTab, setActiveTab] = useState('brochure');
+  const [reviewIdx, setReviewIdx] = useState(0);
+
+  const reviews = [
+    { name:'Rahul M., CSE 2019', text:'"The mosquito net I brought from home was the best investment of my life. 10/10 would bring again."', rating:4 },
+    { name:'Priya S., ECE 2021', text:'"Wi-Fi connected for 3 whole days in a row once. We celebrated. It never happened again."', rating:3 },
+    { name:'Anon (definitely a real student)', text:'"The mess food builds resilience. I can now eat anything, anywhere, in any condition."', rating:5 },
+    { name:'Karthik R., ME 2020', text:'"Woke up to a rat eating my notes. Rat got better grades than me that semester."', rating:2 },
+    { name:'Deepika T., Civil 2022', text:'"The cold shower at 5am is life-changing. I am now a morning person. I had no choice."', rating:4 },
+  ];
+
   return (
-    <div style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.75)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:9000 }}>
-      <div style={{ background:'#4a7c4e', border:'4px solid #222', borderRadius:8, maxWidth:420, width:'90vw', padding:0, fontFamily:'Courier New,monospace', boxShadow:'0 0 0 8px #2c2c2c, 0 0 0 10px #1a1a1a', animation:'fac-pop 0.3s cubic-bezier(0.34,1.56,0.64,1)' }}>
-        {/* Nokia screen header */}
-        <div style={{ background:'#3a6a3e', padding:'8px 14px', borderBottom:'2px solid #2a4a2e', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-          <span style={{ fontSize:11, color:'#1a3a1e', letterSpacing:1, textTransform:'uppercase', fontWeight:'bold' }}>MNNIT-OS :: FACILITY INFO</span>
-          <button onClick={onClose} style={{ background:'none', border:'none', color:'#1a3a1e', fontSize:16, cursor:'pointer', fontWeight:'bold', lineHeight:1 }}>✕</button>
+    <div style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.85)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:9500, padding:16 }}>
+      <div style={{ background:'#fff', maxWidth:560, width:'95vw', maxHeight:'88vh', overflowY:'auto', fontFamily:'Georgia,serif', boxShadow:'0 0 0 4px #c8a84b, 0 0 0 8px #000', animation:'fac-pop 0.4s ease' }}>
+
+        {/* gold header — fake luxury hotel branding */}
+        <div style={{ background:'linear-gradient(135deg,#1a1200,#4a3800,#1a1200)', padding:'20px 24px', textAlign:'center', position:'relative' }}>
+          <div style={{ fontSize:9, letterSpacing:6, color:'#c8a84b', textTransform:'uppercase', marginBottom:6, fontFamily:'Courier New,monospace' }}>
+            ✦ ✦ ✦ ✦ ✦
+          </div>
+          <div style={{ fontFamily:'Impact,fantasy', fontSize:26, letterSpacing:5, color:'#c8a84b', textTransform:'uppercase', marginBottom:4 }}>
+            MNNIT GRAND RESIDENCES
+          </div>
+          <div style={{ fontSize:10, color:'#9a7a3a', letterSpacing:3, fontStyle:'italic' }}>
+            Where Academic Excellence Meets Rustic Charm
+          </div>
+          <div style={{ fontSize:8, color:'#6a5a2a', letterSpacing:2, marginTop:4 }}>
+            EST. 1961 · PRAYAGRAJ · UTTAR PRADESH
+          </div>
+          <button onClick={onClose} style={{ position:'absolute', top:12, right:14, background:'none', border:'none', color:'#c8a84b', fontSize:18, cursor:'pointer', fontWeight:'bold', lineHeight:1 }}>✕</button>
         </div>
-        <div style={{ padding:'16px 18px' }}>
-          <div style={{ fontSize:28, marginBottom:6 }}>{facility.emoji}</div>
-          <div style={{ fontSize:16, fontWeight:'bold', color:'#1a3a1e', marginBottom:8, letterSpacing:1 }}>{facility.label}</div>
-          <div style={{ fontSize:12, color:'#1a3a1e', lineHeight:1.7, marginBottom:12 }}>{facility.desc}</div>
-          <Link to={facility.path} style={{ display:'inline-block', background:'#1a3a1e', color:'#4a7c4e', padding:'6px 14px', fontSize:11, fontWeight:'bold', textDecoration:'none', letterSpacing:1, border:'2px solid #1a3a1e' }}>
-            → OPEN FULL PAGE
-          </Link>
+
+        {/* tabs */}
+        <div style={{ display:'flex', borderBottom:'2px solid #c8a84b', background:'#1a1200' }}>
+          {[['brochure','🏨 Brochure'],['amenities','✨ Amenities'],['reviews','⭐ Reviews'],['reality','😂 Reality Check']].map(([id,label])=>(
+            <button key={id} onClick={()=>setActiveTab(id)} style={{ flex:1, padding:'8px 4px', fontSize:10, letterSpacing:1, fontFamily:'Courier New,monospace', border:'none', cursor:'pointer', background: activeTab===id ? '#c8a84b' : 'transparent', color: activeTab===id ? '#000' : '#c8a84b', fontWeight: activeTab===id ? 'bold' : 'normal', textTransform:'uppercase', transition:'background 0.2s' }}>
+              {label}
+            </button>
+          ))}
         </div>
-        <div style={{ padding:'6px 14px', background:'#3a6a3e', borderTop:'1px solid #2a4a2e', fontSize:9, color:'#2a4a2e', textAlign:'right' }}>
-          Catch more pellets to unlock all facilities
+
+        {/* BROCHURE TAB */}
+        {activeTab==='brochure' && (
+          <div style={{ padding:'20px 24px' }}>
+            <div style={{ fontSize:13, color:'#4a3800', lineHeight:1.9, fontStyle:'italic', marginBottom:16, borderLeft:'3px solid #c8a84b', paddingLeft:14 }}>
+              "Welcome to MNNIT Grand Residences — where every room tells a story, 
+              every meal is an adventure, and every night is a journey of self-discovery."
+            </div>
+
+            <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:14, marginBottom:18 }}>
+              {[
+                ['🏛️','Heritage Architecture','Buildings that have stood since 1961, gaining character with every passing decade.'],
+                ['🌿','Immersive Nature','Fall asleep to the sound of crickets. Many, many crickets.'],
+                ['👥','Community Living','Room for 2–4 intimate companions per room. Bonding guaranteed.'],
+                ['📍','Prime Location','Centrally located between the exam hall and the mess. Strategically optimal.'],
+              ].map(([emoji,title,desc])=>(
+                <div key={title} style={{ background:'#fffdf0', border:'1px solid #e8d890', padding:'12px', textAlign:'center' }}>
+                  <div style={{ fontSize:24, marginBottom:6 }}>{emoji}</div>
+                  <div style={{ fontSize:11, fontWeight:'bold', color:'#4a3800', marginBottom:4, letterSpacing:0.5 }}>{title}</div>
+                  <div style={{ fontSize:10, color:'#777', lineHeight:1.6 }}>{desc}</div>
+                </div>
+              ))}
+            </div>
+
+            <div style={{ background:'linear-gradient(135deg,#1a1200,#2a2000)', padding:'14px 16px', textAlign:'center' }}>
+              <div style={{ fontSize:11, color:'#c8a84b', letterSpacing:2, marginBottom:8, textTransform:'uppercase' }}>Available Hostel Blocks</div>
+              <div style={{ display:'flex', gap:8, justifyContent:'center', flexWrap:'wrap' }}>
+                {['Tagore Bhawan','Nehru Bhawan','Vivekananda Bhawan','Gandhi Bhawan','Girls Hostel (Sarojini)'].map(h=>(
+                  <span key={h} style={{ background:'#c8a84b', color:'#000', fontSize:9, padding:'3px 10px', fontFamily:'Courier New,monospace', letterSpacing:1 }}>{h}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* AMENITIES TAB */}
+        {activeTab==='amenities' && (
+          <div style={{ padding:'20px 24px' }}>
+            <div style={{ fontSize:12, color:'#4a3800', marginBottom:16, letterSpacing:1, textTransform:'uppercase', fontFamily:'Courier New,monospace', borderBottom:'1px solid #c8a84b', paddingBottom:8 }}>
+              Premium Amenities — As Advertised
+            </div>
+            {HOSTEL_AMENITIES.map((a,i)=>(
+              <div key={i} style={{ display:'flex', gap:12, alignItems:'flex-start', padding:'10px 0', borderBottom:'1px solid #f0e8c0' }}>
+                <span style={{ fontSize:22, lineHeight:1 }}>{a.icon}</span>
+                <div style={{ flex:1 }}>
+                  <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:3 }}>
+                    <span style={{ fontSize:12, fontWeight:'bold', color:'#1a1200' }}>{a.name}</span>
+                    <StarRating count={a.star}/>
+                  </div>
+                  <div style={{ fontSize:10, color:'#888', fontStyle:'italic', lineHeight:1.5 }}>{a.truth}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* REVIEWS TAB */}
+        {activeTab==='reviews' && (
+          <div style={{ padding:'20px 24px' }}>
+            <div style={{ fontSize:12, color:'#4a3800', marginBottom:16, letterSpacing:1, textTransform:'uppercase', fontFamily:'Courier New,monospace', borderBottom:'1px solid #c8a84b', paddingBottom:8 }}>
+              Verified Guest Reviews ⭐
+            </div>
+            <div style={{ background:'#fffdf0', border:'1px solid #e8d890', padding:'16px', marginBottom:12, position:'relative' }}>
+              <div style={{ fontSize:32, color:'#c8a84b', lineHeight:0.8, marginBottom:8, fontFamily:'Georgia,serif' }}>"</div>
+              <div style={{ fontSize:12, color:'#333', lineHeight:1.8, fontStyle:'italic', marginBottom:10 }}>
+                {reviews[reviewIdx].text}
+              </div>
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+                <span style={{ fontSize:10, color:'#888' }}>— {reviews[reviewIdx].name}</span>
+                <StarRating count={reviews[reviewIdx].rating}/>
+              </div>
+            </div>
+            <div style={{ display:'flex', gap:8, justifyContent:'center' }}>
+              <button onClick={()=>setReviewIdx(i=>(i-1+reviews.length)%reviews.length)} style={{ background:'#1a1200', color:'#c8a84b', border:'1px solid #c8a84b', padding:'5px 14px', fontSize:11, cursor:'pointer', fontFamily:'Courier New,monospace' }}>◄ PREV</button>
+              <span style={{ fontSize:10, color:'#888', alignSelf:'center', fontFamily:'Courier New,monospace' }}>{reviewIdx+1}/{reviews.length}</span>
+              <button onClick={()=>setReviewIdx(i=>(i+1)%reviews.length)} style={{ background:'#1a1200', color:'#c8a84b', border:'1px solid #c8a84b', padding:'5px 14px', fontSize:11, cursor:'pointer', fontFamily:'Courier New,monospace' }}>NEXT ►</button>
+            </div>
+            <div style={{ marginTop:14, padding:'10px', background:'#fff8dc', border:'1px solid #f0d070', fontSize:9, color:'#886600', fontFamily:'Courier New,monospace', textAlign:'center' }}>
+              ⚠ All reviews are from real (fictional) students. Names have been changed to protect the traumatised.
+            </div>
+          </div>
+        )}
+
+        {/* REALITY CHECK TAB */}
+        {activeTab==='reality' && (
+          <div style={{ padding:'20px 24px', fontFamily:'Courier New,monospace' }}>
+            <div style={{ background:'#ff0000', color:'#fff', padding:'10px 14px', marginBottom:14, textAlign:'center', fontFamily:'Impact,fantasy', fontSize:16, letterSpacing:2 }}>
+              ⚠ REALITY CHECK — FOR YOUR OWN GOOD ⚠
+            </div>
+            {[
+              ['The Wi-Fi','Is monitored, throttled, blocked between 11pm–6am, and "under maintenance" 30% of the time.'],
+              ['The Mess Food','Dal. Roti. Dal. Roti. Dal with vegetables on Sunday. The same dal since 1961. It has achieved sentience.'],
+              ['The Room','4 students. 1 fan. 1 window. Summer in Allahabad is 48°C. Good luck.'],
+              ['Water','Cold. Always. Hot water is a myth told to freshers to give them hope.'],
+              ['The Warden','Exists. Has mysterious powers including confiscating your laptop "for safekeeping".'],
+              ['Night Out Permission','Requires: written application, parental approval, HOD signature, Dean SW approval, and a planetary alignment.'],
+              ['The Positives','Genuine ones — lifelong friendships, legendary campus life, beautiful grounds, and a story to tell for life.'],
+            ].map(([title,desc],i)=>(
+              <div key={i} style={{ display:'flex', gap:10, padding:'10px 0', borderBottom:'1px dashed #ddd', alignItems:'flex-start' }}>
+                <span style={{ fontSize:12, color: i===6?'#2a7a2e':'#cc0000', fontWeight:'bold', minWidth:14 }}>{i===6?'✓':'✗'}</span>
+                <div>
+                  <div style={{ fontSize:11, fontWeight:'bold', color: i===6?'#2a7a2e':'#cc0000', marginBottom:3 }}>{title}</div>
+                  <div style={{ fontSize:10, color:'#555', lineHeight:1.6 }}>{desc}</div>
+                </div>
+              </div>
+            ))}
+            <div style={{ marginTop:14, background:'#003580', color:'#fff', padding:'12px 14px', textAlign:'center', fontSize:11, lineHeight:1.7 }}>
+              Despite all of this — MNNIT hostels will give you memories you'll cherish forever.<br/>
+              <span style={{ fontSize:9, opacity:0.8 }}>(The suffering is part of the experience, they say.)</span>
+            </div>
+          </div>
+        )}
+
+        {/* footer */}
+        <div style={{ background:'#1a1200', padding:'10px 20px', display:'flex', justifyContent:'space-between', alignItems:'center', flexWrap:'wrap', gap:8 }}>
+          <span style={{ fontSize:8, color:'#6a5a2a', letterSpacing:1, fontFamily:'Courier New,monospace' }}>
+            MNNIT Grand Residences © 1961–Present · "Home is where the CGPA is"
+          </span>
+          <a href="/facilities/hostels" style={{ background:'#c8a84b', color:'#000', padding:'5px 14px', fontSize:9, fontFamily:'Courier New,monospace', letterSpacing:1, textDecoration:'none', fontWeight:'bold' }}>
+            [OFFICIAL PAGE]
+          </a>
         </div>
       </div>
     </div>
   );
 }
 
-/* ═══════════════════════════════════════════════════════════
-   GLOBAL CSS
-═══════════════════════════════════════════════════════════ */
-const CSS = `
-  @keyframes fac-pop   { 0%{transform:scale(0.5) rotate(-5deg);opacity:0} 70%{transform:scale(1.05) rotate(1deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
-  @keyframes fac-blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
-  @keyframes fac-marquee { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
-  @keyframes fac-flash { 0%,100%{background:#4a7c4e} 50%{background:#2a5a2e} }
-  @keyframes fac-score { 0%{transform:translateY(0);opacity:1} 100%{transform:translateY(-30px);opacity:0} }
-  @keyframes fac-idle  { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-4px)} }
-`;
+/* ─── DETAIL MODAL (regular facilities) ─── */
+function DetailModal({ facility, onClose }) {
+  return (
+    <div style={{ position:'fixed', inset:0, background:'rgba(0,0,0,0.8)', display:'flex', alignItems:'center', justifyContent:'center', zIndex:9000 }}>
+      <div style={{ background:'#8bac0f', border:'4px solid #0f380f', maxWidth:400, width:'90vw', fontFamily:'Courier New,monospace', animation:'fac-pop 0.3s ease', imageRendering:'pixelated' }}>
+        <div style={{ background:'#0f380f', padding:'6px 12px', display:'flex', justifyContent:'space-between', alignItems:'center' }}>
+          <span style={{ fontSize:10, color:'#8bac0f', letterSpacing:2, textTransform:'uppercase' }}>:: FACILITY FILE ::</span>
+          <button onClick={onClose} style={{ background:'none', border:'none', color:'#8bac0f', fontSize:14, cursor:'pointer', fontWeight:'bold' }}>X</button>
+        </div>
+        <div style={{ padding:'14px 16px' }}>
+          <div style={{ fontSize:13, fontWeight:'bold', color:'#0f380f', letterSpacing:1, marginBottom:6, textTransform:'uppercase' }}>{facility.label}</div>
+          <div style={{ fontSize:11, color:'#306230', lineHeight:1.8, marginBottom:12 }}>{facility.desc}</div>
+          <Link to={facility.path} style={{ display:'inline-block', background:'#0f380f', color:'#8bac0f', padding:'5px 12px', fontSize:10, fontWeight:'bold', textDecoration:'none', letterSpacing:1 }}>
+            [OPEN PAGE]
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-/* ═══════════════════════════════════════════════════════════
-   MAIN COMPONENT
-═══════════════════════════════════════════════════════════ */
+/* ─── MOCKERY / REVEAL SCREEN ─── */
+function MockeryScreen({ score, caught, onRetry }) {
+  const line = MOCKERY[Math.floor(Math.random() * MOCKERY.length)];
+  const [caughtSet] = useState(new Set(caught));
+  const [modal, setModal] = useState(null);
+
+  return (
+    <div style={{ fontFamily:'Courier New,monospace' }}>
+      {modal && (modal.isHostel
+        ? <HostelModal onClose={() => setModal(null)} />
+        : <DetailModal facility={modal} onClose={() => setModal(null)} />
+      )}
+
+      {/* Mockery banner */}
+      <div style={{ background:'#ff0000', border:'4px solid #880000', padding:'16px', marginBottom:16, textAlign:'center', animation:'fac-shake 0.5s ease' }}>
+        <div style={{ fontSize:28, marginBottom:8 }}>💀💀💀</div>
+        <div style={{ fontFamily:'Impact,fantasy', fontSize:20, letterSpacing:3, color:'#ffff00', textShadow:'2px 2px 0 #000', marginBottom:10 }}>
+          GAME OVER — BOTH LIVES WASTED
+        </div>
+        <div style={{ fontSize:13, color:'#fff', background:'rgba(0,0,0,0.5)', padding:'10px 14px', borderRadius:2, lineHeight:1.7, fontStyle:'italic', marginBottom:12 }}>
+          "{line}"
+        </div>
+        <div style={{ fontSize:11, color:'#ffcccc', marginBottom:14 }}>
+          Final Score: <strong>{score}</strong> &nbsp;|&nbsp; Caught before dying: <strong>{caught.length}/{FACILITIES.length}</strong>
+        </div>
+        <button className="fac-pixel-btn" onClick={onRetry}
+          style={{ background:'#ffff00', color:'#000', borderColor:'#888800' }}>
+          Try Again (you won't do better)
+        </button>
+      </div>
+
+      {/* Consolation prize: ALL facilities revealed */}
+      <div style={{ background:'#0f380f', padding:'8px 14px', marginBottom:12, border:'3px solid #306230' }}>
+        <span style={{ fontSize:10, color:'#8bac0f', letterSpacing:2 }}>
+          CONSOLATION PRIZE: HERE IS ALL THE INFO YOU COULDN'T CATCH
+        </span>
+      </div>
+
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(220px,1fr))', gap:8 }}>
+        {FACILITIES.map(f => (
+          <div key={f.id}
+            onClick={() => setModal(f)}
+            style={{ background: caughtSet.has(f.id) ? '#e0ffe0' : '#fff8dc', border: caughtSet.has(f.id) ? '2px solid #2a7a2e' : '2px solid #cc8800', padding:'10px 12px', cursor:'pointer', transition:'transform 0.1s' }}
+            onMouseEnter={e => e.currentTarget.style.transform='translateY(-2px)'}
+            onMouseLeave={e => e.currentTarget.style.transform=''}
+          >
+            <div style={{ fontSize:12, fontWeight:'bold', color:'#0f380f', marginBottom:4, textTransform:'uppercase', letterSpacing:0.5 }}>
+              {caughtSet.has(f.id) && '✓ '}{f.label}
+            </div>
+            <div style={{ fontSize:10, color:'#555', lineHeight:1.5 }}>{f.desc.slice(0,80)}...</div>
+            <div style={{ fontSize:9, color:'#888', marginTop:6 }}>[click for full info]</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ─── MAIN COMPONENT ─── */
+const MAX_LIVES = 2;
+
 export default function FacilitiesPage() {
-  /* ── snake state ─────────────────────────────────────── */
-  const [snake,    setSnake]    = useState([[4,10],[3,10],[2,10]]);
-  const [dir,      setDir]      = useState(DIR.RIGHT);
-  const nextDir                 = useRef(DIR.RIGHT);
-  const [pellets,  setPellets]  = useState(() => {
-    // place each facility as a pellet at a random cell
-    const occ = new Set(['4,10','3,10','2,10']);
-    return FACILITIES.map(f => {
+  const [phase, setPhase] = useState('start'); // start | playing | dead | mockery | win
+  const [livesLeft, setLivesLeft] = useState(MAX_LIVES);
+  const [snake, setSnake]   = useState([[4,8],[3,8],[2,8]]);
+  const nextDir             = useRef(DIR.RIGHT);
+  const [pellets, setPellets] = useState([]);
+  const [caught, setCaught] = useState([]);
+  const [score,  setScore]  = useState(0);
+  const [flash,  setFlash]  = useState(false);
+  const [modal,  setModal]  = useState(null);
+  const [scorePopups, setScorePopups] = useState([]);
+
+  const initPellets = useCallback(() => {
+    const occ = new Set(['4,8','3,8','2,8']);
+    return FACILITIES.filter(f => !caught.includes(f.id)).map(f => {
       const [x,y] = randomCell(occ);
-      occ.add(cellKey(x,y));
+      occ.add(key(x,y));
       return { ...f, x, y };
     });
-  });
-  const [caught,   setCaught]   = useState([]);    // array of caught facility ids
-  const [score,    setScore]    = useState(0);
-  const [scorePopups, setScorePopups] = useState([]);  // {id,x,y,pts}
-  const [dead,     setDead]     = useState(false);
-  const [started,  setStarted]  = useState(false);
-  const [modal,    setModal]    = useState(null);  // facility being shown
-  const [flash,    setFlash]    = useState(false);
+  }, [caught]);
 
-  const tickRef  = useRef(null);
-  const canvasId = useRef(`fac-canvas-${Date.now()}`);
+  const startRound = useCallback(() => {
+    setSnake([[4,8],[3,8],[2,8]]);
+    nextDir.current = DIR.RIGHT;
+    setPellets(initPellets());
+    setFlash(false);
+    setPhase('playing');
+  }, [initPellets]);
 
-  /* ── start / restart ─────────────────────────────────── */
-  const start = useCallback(() => {
-    const occ = new Set(['4,10','3,10','2,10']);
-    setPellets(FACILITIES.map(f => {
-      const [x,y] = randomCell(occ);
-      occ.add(cellKey(x,y));
-      return { ...f, x, y };
-    }));
-    setSnake([[4,10],[3,10],[2,10]]);
-    setDir(DIR.RIGHT); nextDir.current = DIR.RIGHT;
-    setCaught([]); setScore(0); setDead(false); setStarted(true); setModal(null);
-  }, []);
+  const handleStart = () => {
+    setLivesLeft(MAX_LIVES);
+    setCaught([]);
+    setScore(0);
+    startRound();
+  };
 
-  /* ── pellet fleeing logic ─────────────────────────────
-     Every tick, each uncaught pellet checks if the snake
-     head is within 4 cells. If so, it moves one step away. */
-  const fleePellets = useCallback((head, currentPellets, snakeSet) => {
-    return currentPellets.map(p => {
-      const dx = p.x - head[0];
-      const dy = p.y - head[1];
-      const dist = Math.abs(dx) + Math.abs(dy);
-      if (dist > 4) return p;             // too far, stay put
-      // move one step away from the head
-      const mx = dx !== 0 ? Math.sign(dx) : (Math.random() > 0.5 ? 1 : -1);
-      const my = dy !== 0 ? Math.sign(dy) : 0;
-      let nx = p.x, ny = p.y;
-      // try horizontal first, then vertical, then random
+  /* flee pellets */
+  const fleePellets = useCallback((head, pp, snakeSet) => {
+    return pp.map(p => {
+      const dist = Math.abs(p.x-head[0]) + Math.abs(p.y-head[1]);
+      if (dist > 3) return p;
+      const mx = p.x !== head[0] ? Math.sign(p.x-head[0]) : (Math.random()>0.5?1:-1);
+      const my = p.y !== head[1] ? Math.sign(p.y-head[1]) : 0;
       const candidates = [
-        [p.x + mx, p.y],
-        [p.x,      p.y + my],
-        [p.x - mx, p.y],
-        [p.x,      p.y - my],
-        [rnd(COLS), rnd(ROWS)],
+        [p.x+mx,p.y],[p.x,p.y+my],[p.x-mx,p.y],[p.x,p.y-my],
+        [rnd(COLS),rnd(ROWS)],
       ];
-      for (const [cx, cy] of candidates) {
-        if (cx >= 0 && cx < COLS && cy >= 0 && cy < ROWS && !snakeSet.has(cellKey(cx,cy))) {
-          nx = cx; ny = cy; break;
-        }
+      for (const [cx,cy] of candidates) {
+        if (cx>=0&&cx<COLS&&cy>=0&&cy<ROWS&&!snakeSet.has(key(cx,cy))) return {...p,x:cx,y:cy};
       }
-      return { ...p, x: nx, y: ny };
+      return p;
     });
   }, []);
 
-  /* ── game tick ───────────────────────────────────────── */
+  /* game tick */
   useEffect(() => {
-    if (!started || dead) return;
-    tickRef.current = setInterval(() => {
+    if (phase !== 'playing') return;
+    const tid = setInterval(() => {
       setSnake(prev => {
-        const d = nextDir.current;
-        const head = [prev[0][0] + d[0], prev[0][1] + d[1]];
+        const d  = nextDir.current;
+        const hd = [prev[0][0]+d[0], prev[0][1]+d[1]];
 
-        // wall collision
-        if (head[0] < 0 || head[0] >= COLS || head[1] < 0 || head[1] >= ROWS) {
-          setDead(true); return prev;
+        // wall
+        if (hd[0]<0||hd[0]>=COLS||hd[1]<0||hd[1]>=ROWS) {
+          const remaining = livesLeft - 1;
+          setLivesLeft(remaining);
+          if (remaining <= 0) { setPhase('mockery'); }
+          else                { setPhase('dead'); }
+          return prev;
         }
-        // self collision
-        const snakeSet = new Set(prev.map(([x,y]) => cellKey(x,y)));
-        if (snakeSet.has(cellKey(...head))) {
-          setDead(true); return prev;
+        // self
+        const ss = new Set(prev.map(([x,y])=>key(x,y)));
+        if (ss.has(key(...hd))) {
+          const remaining = livesLeft - 1;
+          setLivesLeft(remaining);
+          if (remaining <= 0) { setPhase('mockery'); }
+          else                { setPhase('dead'); }
+          return prev;
         }
 
-        setDir(d);
-
-        // check pellet eat
         let ate = null;
         setPellets(pp => {
-          const hit = pp.find(p => p.x === head[0] && p.y === head[1]);
-          if (hit) {
-            ate = hit;
-            const remaining = pp.filter(p => p.id !== hit.id);
-            // move fleeing pellets
-            const nextSnakeSet = new Set([cellKey(...head), ...prev.map(([x,y]) => cellKey(x,y))]);
-            return fleePellets(head, remaining, nextSnakeSet);
+          const hit = pp.find(p=>p.x===hd[0]&&p.y===hd[1]);
+          if (hit) { ate = hit; }
+          const next = hit ? pp.filter(p=>p.id!==hit.id) : pp;
+          const nss = new Set([key(...hd),...prev.map(([x,y])=>key(x,y))]);
+          const fled = fleePellets(hd, next, nss);
+          if (!hit && fled.length===0 && caught.length+prev.length===FACILITIES.length) {
+            setPhase('win');
           }
-          const nextSnakeSet = new Set([cellKey(...head), ...prev.map(([x,y]) => cellKey(x,y))]);
-          return fleePellets(head, pp, nextSnakeSet);
+          return fled;
         });
 
         if (ate) {
-          setCaught(c => [...c, ate.id]);
-          setScore(s => s + 10);
-          setFlash(true); setTimeout(() => setFlash(false), 200);
-          // score popup
-          const popId = Date.now();
-          setScorePopups(sp => [...sp, { id:popId, x:head[0]*CELL, y:head[1]*CELL, pts:'+10' }]);
-          setTimeout(() => setScorePopups(sp => sp.filter(s => s.id !== popId)), 900);
-          // show modal after short delay
-          setTimeout(() => setModal(ate), 300);
-          // grow snake (don't pop tail)
-          return [head, ...prev];
+          setCaught(c=>[...c,ate.id]);
+          setScore(s=>s+10);
+          setFlash(true); setTimeout(()=>setFlash(false),200);
+          const pid=Date.now();
+          setScorePopups(sp=>[...sp,{id:pid,x:hd[0]*CELL,y:hd[1]*CELL}]);
+          setTimeout(()=>setScorePopups(sp=>sp.filter(s=>s.id!==pid)),800);
+          setTimeout(()=>setModal(ate),250);
+          return [hd,...prev]; // grow
         }
-
-        // normal move
-        return [head, ...prev.slice(0, -1)];
+        return [hd,...prev.slice(0,-1)];
       });
     }, TICK);
-    return () => clearInterval(tickRef.current);
-  }, [started, dead, fleePellets]);
+    return () => clearInterval(tid);
+  }, [phase, livesLeft, fleePellets, caught.length]);
 
-  /* ── keyboard controls ───────────────────────────────── */
+  /* keyboard */
   useEffect(() => {
-    const handler = e => {
-      const map = {
-        ArrowUp:'UP', ArrowDown:'DOWN', ArrowLeft:'LEFT', ArrowRight:'RIGHT',
-        w:'UP', s:'DOWN', a:'LEFT', d:'RIGHT',
-        W:'UP', S:'DOWN', A:'LEFT', D:'RIGHT',
-      };
-      const newKey = map[e.key];
-      if (!newKey) return;
+    const h = e => {
+      const map = { ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',w:'UP',s:'DOWN',a:'LEFT',d:'RIGHT',W:'UP',S:'DOWN',A:'LEFT',D:'RIGHT' };
+      const k = map[e.key]; if (!k) return;
       e.preventDefault();
-      const newD = DIR[newKey];
-      const cur = nextDir.current;
-      // don't allow 180° reversal
-      if (newD[0] === -cur[0] && newD[1] === -cur[1]) return;
-      nextDir.current = newD;
-      if (!started && !dead) start();
+      const nd=DIR[k], cur=nextDir.current;
+      if (nd[0]===-cur[0]&&nd[1]===-cur[1]) return;
+      nextDir.current=nd;
     };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [started, dead, start]);
+    window.addEventListener('keydown',h);
+    return ()=>window.removeEventListener('keydown',h);
+  }, []);
 
-  /* ── on-screen D-pad ─────────────────────────────────── */
-  const dpadPress = useCallback((key) => {
-    const newD = DIR[key];
-    const cur = nextDir.current;
-    if (newD[0] === -cur[0] && newD[1] === -cur[1]) return;
-    nextDir.current = newD;
-    if (!started && !dead) start();
-  }, [started, dead, start]);
+  const dpad = useCallback(k=>{
+    const nd=DIR[k],cur=nextDir.current;
+    if (nd[0]===-cur[0]&&nd[1]===-cur[1]) return;
+    nextDir.current=nd;
+  },[]);
 
-  /* ── render ──────────────────────────────────────────── */
-  const snakeSet = useMemo(() => new Set(snake.map(([x,y]) => cellKey(x,y))), [snake]);
-  const caughtSet = useMemo(() => new Set(caught), [caught]);
+  const snakeSet = useMemo(()=>new Set(snake.map(([x,y])=>key(x,y))),[snake]);
 
-  const grid = useMemo(() => {
-    const rows = [];
-    for (let y = 0; y < ROWS; y++) {
-      const cols = [];
-      for (let x = 0; x < COLS; x++) {
-        const key = cellKey(x,y);
-        const isHead = snake[0][0]===x && snake[0][1]===y;
-        const isSnake = snakeSet.has(key);
-        const pellet = pellets.find(p => p.x===x && p.y===y);
-        cols.push({ x, y, isHead, isSnake, pellet });
-      }
-      rows.push(cols);
-    }
-    return rows;
-  }, [snake, snakeSet, pellets]);
-
+  /* ── RENDER ── */
   return (
     <Layout>
       <style>{CSS}</style>
-      {modal && <DetailModal facility={modal} onClose={() => setModal(null)} />}
+      {modal && (modal.isHostel
+        ? <HostelModal onClose={() => setModal(null)} />
+        : <DetailModal facility={modal} onClose={() => setModal(null)} />
+      )}
 
       <div style={{ maxWidth:900, margin:'0 auto', padding:'16px 10px', fontFamily:'Courier New,monospace' }}>
 
-        {/* ── TITLE ── */}
-        <div style={{ background:'linear-gradient(90deg,#4a7c4e,#2a5a2e,#4a7c4e)', border:'4px solid #1a3a1e', boxShadow:'4px 4px 0 #000', padding:'10px 16px', marginBottom:14, display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
-          <span style={{ fontFamily:'Impact,fantasy', fontSize:22, letterSpacing:4, color:'#000', textTransform:'uppercase', textShadow:'1px 1px 0 #2a5a2e' }}>FACILITIES</span>
-          <span style={{ fontSize:10, background:'#1a3a1e', color:'#4a7c4e', padding:'2px 8px', letterSpacing:2 }}>MNNIT-OS v1.961</span>
-          <div style={{ marginLeft:'auto', display:'flex', gap:14, alignItems:'center' }}>
-            <span style={{ fontSize:11, color:'#1a3a1e' }}>SCORE: <strong>{score}</strong></span>
-            <span style={{ fontSize:11, color:'#1a3a1e' }}>CAUGHT: <strong>{caught.length}/{FACILITIES.length}</strong></span>
+        {/* title */}
+        <div style={{ background:'#0f380f', border:'3px solid #306230', padding:'8px 14px', marginBottom:12, display:'flex', alignItems:'center', gap:12, flexWrap:'wrap' }}>
+          <span style={{ fontFamily:'Impact,fantasy', fontSize:20, letterSpacing:4, color:'#8bac0f', textTransform:'uppercase' }}>FACILITIES</span>
+          <span style={{ fontSize:9, background:'#306230', color:'#8bac0f', padding:'2px 8px', letterSpacing:2 }}>MNNIT-OS v1.961</span>
+          <span style={{ marginLeft:'auto', fontSize:11, color:'#8bac0f' }}>SCORE: <strong>{score}</strong> &nbsp; LIVES: <strong style={{color: livesLeft===1?'#ff6600':'#8bac0f'}}>{'♥'.repeat(livesLeft)}{'♡'.repeat(MAX_LIVES-livesLeft)}</strong></span>
+        </div>
+
+        {/* marquee */}
+        <div style={{ background:'#306230', overflow:'hidden', padding:'3px 0', marginBottom:12, whiteSpace:'nowrap' }}>
+          <div style={{ display:'inline-block', animation:'fac-marquee 14s linear infinite', fontSize:10, color:'#8bac0f', letterSpacing:1 }}>
+            &nbsp;&nbsp;&nbsp;USE ARROW KEYS TO MOVE · ONLY {MAX_LIVES} LIVES · PELLETS FLEE FROM YOU · FAIL BOTH → WE JUST SHOW YOU EVERYTHING ANYWAY &nbsp;&nbsp;&nbsp;
           </div>
         </div>
 
-        {/* ── INSTRUCTION MARQUEE ── */}
-        <div style={{ background:'#1a3a1e', border:'2px solid #2a4a2e', overflow:'hidden', padding:'3px 0', marginBottom:14, whiteSpace:'nowrap' }}>
-          <div style={{ display:'inline-block', animation:'fac-marquee 16s linear infinite', fontSize:11, color:'#4a7c4e', letterSpacing:1 }}>
-            &nbsp;&nbsp;&nbsp;USE ARROW KEYS / WASD TO MOVE · CATCH FACILITY PELLETS TO UNLOCK INFORMATION · PELLETS FLEE WHEN YOU GET CLOSE · CATCH ALL {FACILITIES.length} TO WIN &nbsp;&nbsp;&nbsp;
-          </div>
-        </div>
+        {/* MOCKERY PHASE */}
+        {phase === 'mockery' && (
+          <MockeryScreen
+            score={score}
+            caught={caught}
+            onRetry={() => { setPhase('start'); setLivesLeft(MAX_LIVES); setCaught([]); setScore(0); }}
+          />
+        )}
 
-        <div style={{ display:'flex', gap:16, alignItems:'flex-start', flexWrap:'wrap' }}>
+        {/* PLAYING / DEAD / START / WIN — show arena */}
+        {phase !== 'mockery' && (
+          <div style={{ display:'flex', gap:14, alignItems:'flex-start', flexWrap:'wrap' }}>
 
-          {/* ── SNAKE ARENA ── */}
-          <div style={{ flex:'0 0 auto' }}>
-            {/* Nokia body */}
-            <div style={{ background:'linear-gradient(160deg,#2c2c2c,#1a1a1a)', borderRadius:16, padding:14, display:'inline-block', boxShadow:'0 8px 24px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.08)' }}>
+            {/* ── Nokia-ish body ── */}
+            <div style={{ flex:'0 0 auto' }}>
+              <div style={{ background:'#1a1a2e', border:'4px solid #333', padding:10, display:'inline-block', boxShadow:'4px 4px 0 #000' }}>
 
-              {/* Signal / battery */}
-              <div style={{ display:'flex', justifyContent:'space-between', marginBottom:8, fontSize:9, color:'#666' }}>
-                <span>MNNIT-OS</span>
-                <div style={{ display:'flex', gap:3, alignItems:'center' }}>
-                  {[1,2,3,4].map(b => <div key={b} style={{ width:3, height:b*3, background: b<=3?'#4a7':'#444', borderRadius:1 }}/>)}
+                {/* ugly top bar */}
+                <div style={{ display:'flex', justifyContent:'space-between', fontSize:9, color:'#555', marginBottom:6, fontFamily:'monospace' }}>
+                  <span>NOKIA-MNNIT</span>
+                  <span style={{ animation: phase==='playing'?'fac-blink 1s step-end infinite':undefined }}>■■■□</span>
                 </div>
-              </div>
 
-              {/* Screen */}
-              <div style={{ background: flash?'#2a5a2e':'#4a7c4e', border:'3px solid #222', borderRadius:6, width:W, height:H, position:'relative', overflow:'hidden', boxShadow:'inset 0 2px 6px rgba(0,0,0,0.5)', transition:'background 0.1s' }}>
+                {/* SCREEN — deliberately pixelated & ugly */}
+                <div className="fac-screen" style={{ background: flash?'#9bbc0f':'#8bac0f', border:'4px solid #0f380f', width:W, height:H, position:'relative', overflow:'hidden', imageRendering:'pixelated', boxShadow:'inset 2px 2px 0 rgba(0,0,0,0.3)' }}>
 
-                {/* grid lines (subtle) */}
-                <svg style={{ position:'absolute', inset:0, width:W, height:H, opacity:0.08, pointerEvents:'none' }}>
-                  {Array.from({length:COLS+1},(_,i)=><line key={`v${i}`} x1={i*CELL} y1={0} x2={i*CELL} y2={H} stroke="#000" strokeWidth={0.5}/>)}
-                  {Array.from({length:ROWS+1},(_,i)=><line key={`h${i}`} x1={0} y1={i*CELL} x2={W} y2={i*CELL} stroke="#000" strokeWidth={0.5}/>)}
-                </svg>
+                  {/* chunky pixel grid */}
+                  {Array.from({length:ROWS},(_,row)=>
+                    Array.from({length:COLS},(_,col)=>{
+                      const isSnk = snakeSet.has(key(col,row));
+                      const isHd  = snake[0]&&snake[0][0]===col&&snake[0][1]===row;
+                      const pelt  = pellets.find(p=>p.x===col&&p.y===row);
+                      if (!isSnk && !pelt) return null;
+                      return (
+                        <div key={`${col},${row}`} style={{
+                          position:'absolute', left:col*CELL, top:row*CELL,
+                          width:CELL, height:CELL,
+                          background: isHd?'#0f380f':isSnk?'#306230':undefined,
+                          border: isSnk?'1px solid #0f380f':undefined,
+                          display:'flex', alignItems:'center', justifyContent:'center',
+                          fontSize:isHd?10:9, lineHeight:1,
+                          imageRendering:'pixelated',
+                        }}>
+                          {isHd && <span style={{color:'#8bac0f',fontFamily:'monospace',fontWeight:'bold'}}>@</span>}
+                          {!isSnk && pelt && (
+                            <div style={{ width:CELL-4, height:CELL-4, background:'#0f380f', display:'flex', alignItems:'center', justifyContent:'center', fontSize:9, color:'#8bac0f', fontFamily:'monospace', fontWeight:'bold' }}>
+                              {pelt.char}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
 
-                {/* Snake */}
-                {snake.map(([x,y], i) => (
-                  <div key={`s${i}`} style={{ position:'absolute', left:x*CELL+1, top:y*CELL+1, width:CELL-2, height:CELL-2, background: i===0?'#1a3a1e':'#2a5a2e', borderRadius: i===0?4:2, boxShadow: i===0?'inset 0 0 0 2px #0a2a0e':undefined, zIndex:2, display:'flex', alignItems:'center', justifyContent:'center' }}>
-                    {i===0 && <span style={{ fontSize:8, color:'#4a7c4e', lineHeight:1 }}>◉</span>}
-                  </div>
-                ))}
+                  {/* score popups */}
+                  {scorePopups.map(sp=>(
+                    <div key={sp.id} style={{ position:'absolute', left:sp.x, top:sp.y, fontSize:10, fontWeight:'bold', color:'#0f380f', fontFamily:'monospace', pointerEvents:'none', animation:'fac-pop 0.8s ease-out forwards', zIndex:30 }}>+10</div>
+                  ))}
 
-                {/* Pellets */}
-                {pellets.map(p => (
-                  <div key={p.id} style={{ position:'absolute', left:p.x*CELL, top:p.y*CELL, width:CELL, height:CELL, display:'flex', alignItems:'center', justifyContent:'center', zIndex:3, animation:'fac-idle 1.5s ease-in-out infinite', animationDelay:`${p.x*0.1}s` }}>
-                    <div style={{ background:'#1a3a1e', border:'1px solid #0a2a0e', borderRadius:CELL/2, width:CELL-4, height:CELL-4, display:'flex', alignItems:'center', justifyContent:'center', fontSize:10 }} title={p.label}>
-                      {p.emoji}
+                  {/* START overlay */}
+                  {phase==='start' && (
+                    <div style={{ position:'absolute', inset:0, background:'rgba(15,56,15,0.92)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', zIndex:20 }}>
+                      <div style={{ fontSize:12, color:'#8bac0f', fontFamily:'monospace', fontWeight:'bold', letterSpacing:2, marginBottom:6, textAlign:'center' }}>FACILITIES SNAKE</div>
+                      <div style={{ fontSize:9, color:'#9bbc0f', marginBottom:4, textAlign:'center' }}>You get {MAX_LIVES} lives.</div>
+                      <div style={{ fontSize:9, color:'#9bbc0f', marginBottom:12, textAlign:'center' }}>Waste both → mockery screen.</div>
+                      <button className="fac-pixel-btn" onClick={handleStart} style={{ background:'#8bac0f', color:'#0f380f', borderColor:'#306230' }}>START</button>
                     </div>
-                  </div>
-                ))}
+                  )}
 
-                {/* Score popups */}
-                {scorePopups.map(sp => (
-                  <div key={sp.id} style={{ position:'absolute', left:sp.x, top:sp.y, fontFamily:'Impact,fantasy', fontSize:13, color:'#ffff00', pointerEvents:'none', animation:'fac-score 0.9s ease-out forwards', zIndex:10 }}>{sp.pts}</div>
-                ))}
+                  {/* DEAD overlay (still has lives) */}
+                  {phase==='dead' && (
+                    <div style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.88)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', zIndex:20 }}>
+                      <div style={{ fontSize:16, marginBottom:4, animation:'fac-blink 0.4s step-end infinite' }}>X_X</div>
+                      <div style={{ fontFamily:'monospace', fontSize:11, color:'#ff4444', fontWeight:'bold', letterSpacing:2, marginBottom:4 }}>YOU DIED</div>
+                      <div style={{ fontSize:9, color:'#aaa', marginBottom:4 }}>Lives remaining: <strong style={{color:'#ff6600'}}>{'♥'.repeat(livesLeft)}</strong></div>
+                      <div style={{ fontSize:8, color:'#888', marginBottom:10, textAlign:'center' }}>
+                        {livesLeft===1 ? '⚠ This is your LAST life. No pressure.' : ''}
+                      </div>
+                      <button className="fac-pixel-btn" onClick={startRound} style={{ background:'#8bac0f', color:'#0f380f', borderColor:'#306230', fontSize:10 }}>
+                        CONTINUE ({livesLeft} left)
+                      </button>
+                    </div>
+                  )}
 
-                {/* Dead overlay */}
-                {dead && (
-                  <div style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.8)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', zIndex:20 }}>
-                    <div style={{ fontSize:28, marginBottom:6 }}>💀</div>
-                    <div style={{ fontFamily:'Impact,fantasy', fontSize:16, letterSpacing:2, color:'#ff0000', marginBottom:4 }}>GAME OVER</div>
-                    <div style={{ fontSize:10, color:'#aaa', marginBottom:12 }}>Score: {score} | Caught: {caught.length}/{FACILITIES.length}</div>
-                    <button onClick={start} style={{ background:'#1a3a1e', color:'#4a7c4e', border:'2px solid #4a7c4e', padding:'6px 18px', fontSize:11, fontFamily:'Courier New,monospace', letterSpacing:2, cursor:'pointer', fontWeight:'bold' }}>PLAY AGAIN</button>
-                  </div>
-                )}
-
-                {/* Start overlay */}
-                {!started && !dead && (
-                  <div style={{ position:'absolute', inset:0, background:'rgba(0,0,0,0.75)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', zIndex:20 }}>
-                    <div style={{ fontSize:32, marginBottom:8 }}>🐍</div>
-                    <div style={{ fontFamily:'Impact,fantasy', fontSize:15, letterSpacing:3, color:'#4a7c4e', marginBottom:4, textAlign:'center' }}>FACILITIES SNAKE</div>
-                    <div style={{ fontSize:10, color:'#888', marginBottom:12, textAlign:'center', maxWidth:160 }}>Catch facility pellets to unlock information. They will flee!</div>
-                    <button onClick={start} style={{ background:'#4a7c4e', color:'#1a3a1e', border:'2px solid #1a3a1e', padding:'8px 20px', fontSize:12, fontFamily:'Courier New,monospace', letterSpacing:2, cursor:'pointer', fontWeight:'bold' }}>PRESS START</button>
-                  </div>
-                )}
-
-                {/* Win overlay */}
-                {started && !dead && pellets.length === 0 && (
-                  <div style={{ position:'absolute', inset:0, background:'rgba(0,30,0,0.9)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', zIndex:20 }}>
-                    <div style={{ fontSize:32, marginBottom:8 }}>🏆</div>
-                    <div style={{ fontFamily:'Impact,fantasy', fontSize:15, letterSpacing:2, color:'#ffff00', marginBottom:6, textAlign:'center' }}>ALL FACILITIES CAUGHT!</div>
-                    <div style={{ fontSize:10, color:'#888', marginBottom:12 }}>Final Score: {score}</div>
-                    <button onClick={start} style={{ background:'#4a7c4e', color:'#1a3a1e', border:'2px solid #1a3a1e', padding:'6px 18px', fontSize:11, fontFamily:'Courier New,monospace', letterSpacing:2, cursor:'pointer', fontWeight:'bold' }}>PLAY AGAIN</button>
-                  </div>
-                )}
-              </div>
-
-              {/* D-PAD */}
-              <div style={{ marginTop:12, display:'flex', flexDirection:'column', alignItems:'center', gap:4 }}>
-                <button onClick={() => dpadPress('UP')}    style={dpadStyle}>▲</button>
-                <div style={{ display:'flex', gap:4 }}>
-                  <button onClick={() => dpadPress('LEFT')} style={dpadStyle}>◄</button>
-                  <div style={{ width:36, height:36, background:'#222', borderRadius:18, border:'2px solid #111', display:'flex', alignItems:'center', justifyContent:'center' }}>
-                    <span style={{ fontSize:9, color:'#555' }}>OK</span>
-                  </div>
-                  <button onClick={() => dpadPress('RIGHT')} style={dpadStyle}>►</button>
+                  {/* WIN overlay */}
+                  {phase==='win' && (
+                    <div style={{ position:'absolute', inset:0, background:'rgba(0,30,0,0.92)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', zIndex:20 }}>
+                      <div style={{ fontSize:12, color:'#8bac0f', fontFamily:'monospace', fontWeight:'bold', letterSpacing:2, marginBottom:6 }}>YOU WIN??</div>
+                      <div style={{ fontSize:9, color:'#9bbc0f', marginBottom:2 }}>wow, actually impressed.</div>
+                      <div style={{ fontSize:9, color:'#9bbc0f', marginBottom:10 }}>score: {score}</div>
+                      <button className="fac-pixel-btn" onClick={handleStart} style={{ background:'#8bac0f', color:'#0f380f', borderColor:'#306230', fontSize:10 }}>PLAY AGAIN</button>
+                    </div>
+                  )}
                 </div>
-                <button onClick={() => dpadPress('DOWN')} style={dpadStyle}>▼</button>
+
+                {/* D-PAD — chunky retro buttons */}
+                <div style={{ marginTop:10, display:'flex', flexDirection:'column', alignItems:'center', gap:3 }}>
+                  <button onClick={()=>dpad('UP')}    style={dpadSt}>▲</button>
+                  <div style={{ display:'flex', gap:3 }}>
+                    <button onClick={()=>dpad('LEFT')} style={dpadSt}>◄</button>
+                    <div style={{ width:32,height:32,background:'#111',border:'2px solid #333',display:'flex',alignItems:'center',justifyContent:'center',fontSize:8,color:'#444' }}>OK</div>
+                    <button onClick={()=>dpad('RIGHT')} style={dpadSt}>►</button>
+                  </div>
+                  <button onClick={()=>dpad('DOWN')}  style={dpadSt}>▼</button>
+                </div>
+
+                <div style={{ fontSize:8, color:'#444', textAlign:'center', marginTop:6, fontFamily:'monospace' }}>
+                  ARROW KEYS / WASD / D-PAD
+                </div>
+              </div>
+            </div>
+
+            {/* ── SIDE PANEL ── */}
+            <div style={{ flex:1, minWidth:200 }}>
+              <div style={{ background:'#0f380f', color:'#8bac0f', padding:'5px 10px', fontSize:9, letterSpacing:2, textTransform:'uppercase', marginBottom:8, border:'2px solid #306230' }}>
+                CAUGHT ({caught.length}/{FACILITIES.length})
               </div>
 
-            </div>{/* /nokia-body */}
+              {FACILITIES.map(f => {
+                const got = caught.includes(f.id);
+                return (
+                  <div key={f.id}
+                    onClick={() => got && setModal(f)}
+                    style={{ display:'flex', alignItems:'center', gap:8, padding:'6px 8px', marginBottom:3, background: got?'#9bbc0f':'#111', border: got?'2px solid #306230':'2px solid #222', cursor: got?'pointer':'default' }}>
+                    <span style={{ fontFamily:'monospace', fontSize:11, fontWeight:'bold', color: got?'#0f380f':'#333', width:14, textAlign:'center' }}>{got?f.char:'?'}</span>
+                    <span style={{ fontSize:10, color: got?'#0f380f':'#333', fontFamily:'monospace' }}>
+                      {got ? f.label : '???????????????'}
+                    </span>
+                    {got && <span style={{ marginLeft:'auto', fontSize:9, color:'#306230' }}>►</span>}
+                  </div>
+                );
+              })}
 
-            {/* hint */}
-            <div style={{ marginTop:8, fontSize:9, color:'#888', textAlign:'center', fontFamily:'Courier New,monospace' }}>
-              Arrow keys / WASD · tap D-pad on mobile
+              <div style={{ marginTop:10, padding:'7px 8px', background:'#0a0a0a', border:'1px dashed #333', fontSize:8, color:'#555', lineHeight:1.7 }}>
+                {caught.length===0 && 'Nothing caught yet. Use arrow keys.'}
+                {caught.length>0&&caught.length<FACILITIES.length && `${FACILITIES.length-caught.length} still running. ${livesLeft===1?'⚠ 1 life left!':''}`}
+                {caught.length===FACILITIES.length && 'You got everything. Click items to review.'}
+              </div>
+
+              {/* pixel-art legend */}
+              <div style={{ marginTop:10, padding:'7px 8px', background:'#0f1a0f', border:'1px solid #1a3a1a', fontSize:8, color:'#4a7a4a', lineHeight:2 }}>
+                <div>@ = snake head &nbsp;|&nbsp; letter = facility pellet</div>
+                <div>pellets flee when you get close</div>
+                <div style={{ color: livesLeft<=1?'#ff6600':'#4a7a4a' }}>❤ = {livesLeft} life remaining · only {MAX_LIVES} total</div>
+              </div>
             </div>
           </div>
+        )}
 
-          {/* ── SIDE PANEL: caught facilities list ── */}
-          <div style={{ flex:1, minWidth:200 }}>
-            <div style={{ background:'#1a3a1e', color:'#4a7c4e', padding:'6px 12px', fontSize:10, letterSpacing:2, textTransform:'uppercase', marginBottom:8, border:'2px solid #2a4a2e' }}>
-              CAUGHT FACILITIES ({caught.length}/{FACILITIES.length})
-            </div>
-
-            {FACILITIES.map(f => {
-              const isCaught = caughtSet.has(f.id);
-              return (
-                <div key={f.id} style={{ display:'flex', alignItems:'center', gap:8, padding:'7px 10px', marginBottom:4, background: isCaught?'#e0ffe0':'#111', border: isCaught?'2px solid #2a5a2e':'2px solid #222', cursor: isCaught?'pointer':'default', transition:'background 0.3s' }}
-                  onClick={() => isCaught && setModal(f)}>
-                  <span style={{ fontSize:14, opacity: isCaught?1:0.3 }}>{f.emoji}</span>
-                  <span style={{ fontFamily:'Courier New,monospace', fontSize:isCaught?11:10, color: isCaught?'#1a3a1e':'#333', fontWeight: isCaught?'bold':'normal', letterSpacing: isCaught?0.5:0 }}>
-                    {isCaught ? f.label : '???'}
-                  </span>
-                  {isCaught && <span style={{ marginLeft:'auto', fontSize:9, color:'#2a5a2e' }}>→</span>}
-                </div>
-              );
-            })}
-
-            <div style={{ marginTop:12, padding:'8px 10px', background:'#111', border:'2px dashed #333', fontSize:9, color:'#555', lineHeight:1.6 }}>
-              {caught.length === 0 && 'Start the game to catch facilities.'}
-              {caught.length > 0 && caught.length < FACILITIES.length && `${FACILITIES.length - caught.length} facilities still on the loose. Keep catching!`}
-              {caught.length === FACILITIES.length && '🏆 You caught all facilities! Click any to view details.'}
-            </div>
-
-            {/* bypass button */}
-            <div style={{ marginTop:12 }}>
-              <div style={{ fontSize:9, color:'#555', marginBottom:6, fontFamily:'Courier New,monospace' }}>♿ ACCESSIBILITY BYPASS:</div>
-              <div style={{ display:'flex', flexWrap:'wrap', gap:4 }}>
-                {FACILITIES.map(f => (
-                  <button key={f.id} onClick={() => { setCaught(c => c.includes(f.id)?c:[...c,f.id]); setModal(f); }}
-                    style={{ fontSize:9, padding:'3px 7px', background:'#1a1a1a', color:'#555', border:'1px solid #333', cursor:'pointer', fontFamily:'Courier New,monospace' }}>
-                    {f.emoji}
-                  </button>
-                ))}
-              </div>
-              <div style={{ fontSize:8, color:'#444', marginTop:4 }}>Tap emoji to unlock any facility directly</div>
-            </div>
-          </div>
+        {/* footer */}
+        <div style={{ marginTop:16, padding:'6px 10px', background:'#0f380f', border:'2px solid #306230', fontSize:8, color:'#4a7a4a', textAlign:'center', fontFamily:'monospace' }}>
+          MNNIT Facilities Portal v1.961 &nbsp;|&nbsp; score: {score} &nbsp;|&nbsp;
+          <span style={{ animation:'fac-blink 2s step-end infinite' }}>■ SYSTEM RUNNING</span>
         </div>
-
-        {/* ── FOOTER ── */}
-        <div style={{ marginTop:20, padding:'8px 12px', background:'#1a3a1e', border:'2px solid #2a4a2e', fontFamily:'Courier New,monospace', fontSize:9, color:'#4a7c4e', textAlign:'center' }}>
-          MNNIT Allahabad — Facilities Portal v1.961 &nbsp;|&nbsp;
-          High Score: {score} &nbsp;|&nbsp;
-          <span style={{ animation:'fac-blink 1.5s step-end infinite' }}>■ SYSTEM ONLINE</span>
-        </div>
-
       </div>
     </Layout>
   );
 }
 
-const dpadStyle = {
-  background:'linear-gradient(180deg,#555,#333)',
-  border:'1px solid #111', borderRadius:5, color:'#ddd',
-  cursor:'pointer', width:36, height:36, fontSize:14,
+const dpadSt = {
+  background:'#333', border:'2px outset #555', color:'#aaa',
+  cursor:'pointer', width:32, height:32, fontSize:12,
+  fontFamily:'monospace', fontWeight:'bold',
   display:'flex', alignItems:'center', justifyContent:'center',
-  boxShadow:'0 2px 0 #111', userSelect:'none',
-  fontFamily:'monospace',
+  userSelect:'none', imageRendering:'pixelated',
 };

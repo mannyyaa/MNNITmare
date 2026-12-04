@@ -345,6 +345,7 @@ const Departments = () => {
           aria-label="Click crane to trigger physics collapse effect"
           onKeyDown={handleCraneKey}
           onClick={triggerCollapse}
+          onTouchStart={(e) => { e.preventDefault(); triggerCollapse(); }}
           style={{
             cursor: phase === 'idle' ? 'pointer' : 'not-allowed',
             userSelect: 'none',
