@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import ShufflingSidebar from '../components/ShufflingSidebar.jsx';
 
 const FULL_TEXT =
@@ -106,6 +107,7 @@ function CharCard({ ch }) {
 
 const Director = () => (
   <Layout>
+      <CraneCollapse>
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
       <div style={{ display: 'flex', gap: '16px' }}>
         <ShufflingSidebar />
@@ -124,7 +126,8 @@ const Director = () => (
         </div>
       </div>
     </div>
-  </Layout>
+      </CraneCollapse>
+    </Layout>
 );
 
 export default Director;

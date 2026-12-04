@@ -1,5 +1,6 @@
 ﻿import React from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import ShufflingSidebar from '../components/ShufflingSidebar.jsx';
 
 /* Reuse the same painful style tag from AboutUs if already injected */
@@ -224,6 +225,7 @@ function PainfulSectionHead({ text, index }) {
 
 const AboutCity = () => (
   <Layout>
+      <CraneCollapse>
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
       <div style={{ display: 'flex', gap: '16px' }}>
         <ShufflingSidebar />
@@ -293,7 +295,8 @@ const AboutCity = () => (
         </div>
       </div>
     </div>
-  </Layout>
+      </CraneCollapse>
+    </Layout>
 );
 
 export default AboutCity;

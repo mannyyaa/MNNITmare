@@ -1,5 +1,6 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import ShufflingSidebar from '../components/ShufflingSidebar.jsx';
 
 const SPOOKY_STYLE = `
@@ -230,6 +231,7 @@ function SpookyImage() {
 
 const Visitor = () => (
   <Layout>
+      <CraneCollapse>
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
       <div style={{ display: 'flex', gap: '16px' }}>
         <ShufflingSidebar />
@@ -283,7 +285,8 @@ const Visitor = () => (
         </div>
       </div>
     </div>
-  </Layout>
+      </CraneCollapse>
+    </Layout>
 );
 
 export default Visitor;

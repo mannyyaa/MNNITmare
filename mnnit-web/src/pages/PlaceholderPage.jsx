@@ -1,6 +1,7 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 
 // Reusable placeholder for pages not fully implemented
 const PlaceholderPage = ({ title, description }) => {
@@ -14,6 +15,7 @@ const PlaceholderPage = ({ title, description }) => {
 
   return (
     <Layout>
+      <CraneCollapse>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
         <div style={{ display: 'flex', gap: '16px' }}>
           {/* Left sidebar */}
@@ -70,6 +72,7 @@ const PlaceholderPage = ({ title, description }) => {
           </div>
         </div>
       </div>
+      </CraneCollapse>
     </Layout>
   );
 };

@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import ShufflingSidebar from '../components/ShufflingSidebar.jsx';
 
 /* ── Puzzle: crack a 4-digit code ────────────────────────────
@@ -60,6 +61,7 @@ const FinanceCommittee = () => {
 
   return (
     <Layout>
+      <CraneCollapse>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
         <div style={{ display: 'flex', gap: '16px' }}>
           <ShufflingSidebar />
@@ -158,6 +160,7 @@ const FinanceCommittee = () => {
           </div>
         </div>
       </div>
+      </CraneCollapse>
     </Layout>
   );
 };

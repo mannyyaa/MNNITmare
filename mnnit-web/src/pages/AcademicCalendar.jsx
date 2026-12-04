@@ -2,6 +2,7 @@ import React, {
   useState, useEffect, useRef, useCallback, useReducer,
 } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 
 /* ═══════════════════════════════════════════════════════════
    CONSTANTS & HELPERS
@@ -771,6 +772,7 @@ export default function AcademicCalendar() {
 
   return (
     <Layout showBreadcrumb={false}>
+      <CraneCollapse>
       {/* Global keyframe injection */}
       <style>{`
         @keyframes slideUp {
@@ -1034,6 +1036,7 @@ export default function AcademicCalendar() {
         </div>
 
       </div>
+      </CraneCollapse>
     </Layout>
   );
 }

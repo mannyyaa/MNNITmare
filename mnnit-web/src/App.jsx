@@ -76,6 +76,9 @@ function App() {
         {/* Facilities */}
         <Route path="/facilities" element={<FacilitiesPage />} />
         <Route path="/facilities/library" element={<LibraryPage />} />
+        <Route path="/facilities/hostels" element={<HostelsPage />} />
+        <Route path="/facilities/hostels/structure" element={<HostelStructurePage />} />
+        <Route path="/facilities/hostels/rules" element={<HostelRulesPage />} />
         <Route path="/facilities/*" element={<PlaceholderPage />} />
 
         {/* Research (sub-pages still routable) */}

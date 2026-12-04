@@ -5,6 +5,7 @@
  */
 import React, { useState } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import { Link } from 'react-router-dom';
 
 const CSS = `
@@ -152,18 +153,25 @@ const RULE_SECTIONS = [
 ];
 
 const FINE_TABLE = [
-  ['Ragging', 'Expulsion from Institute', 'Non-compoundable'],
-  ['Alcohol/Drugs in hostel', 'Expulsion from hostel + Academic disciplinary action', 'Non-compoundable'],
-  ['Overnight guest without permission', '₹5,000 fine + possible hostel expulsion', 'Once'],
-  ['Late entry (Boys, after 11 PM)', '₹200 fine per instance. 3 instances = disciplinary committee.', 'Repeatable'],
-  ['Late entry (Girls, after 10 PM)', '₹500 fine per instance + parent notification. 2 instances = hostel expulsion.', 'Repeatable'],
-  ['Damage to hostel property', 'Full repair cost + ₹1,000 penalty', 'Per incident'],
-  ['Electric cooking in room', '₹1,000 fine + equipment confiscation', 'Per incident'],
-  ['Mess fee late payment', '₹50 per day until payment', 'Per day'],
-  ['Outstation without prior permission', '₹500 fine', 'Per incident'],
-  ['Failure to maintain room cleanliness', 'Written warning, repeat = ₹200 fine', 'Cumulative'],
-  ['Disturbing peace (noise after 10 PM)', '₹100 fine per complaint', 'Per complaint'],
-  ['Visitors inside room', '₹1,000 fine', 'Per incident'],
+  ['1',  'Keeping electric heater, induction, cooking top and / or taking food from dining in Hostel rooms without permission', 'Fine of Rs 500/- each time'],
+  ['2',  'Keeping Pets', 'Fine of Rs 2,500/- for each offence'],
+  ['3',  'Possession, use or distribution of Cigarette / tobacco', 'Rs 500/- each time'],
+  ['4',  'Possession and/or consumption of Liquor / other intoxicants', '1st time  Rs 1,500/-\n2nd time  Rs 2,500/- and Strict disciplinary action will be taken.'],
+  ['5',  'Possession and/or consumption of Narcotic Drugs', 'Will be reported to Proctorial Board and Parents. Concerned HOD must be informed.'],
+  ['6',  'Student found in inebriated condition in the hostel premises', '1st time  Rs 1,500/-\n2nd time  Rs 2,500/- and matter will be reported to Proctorial Board, Parents and concerned HOD.'],
+  ['7',  'Damage to the Hostel / Mess property', 'Fine more than two times the cost of the property.'],
+  ['8',  'Violation of Breakfast, Lunch and Dinner timings', 'Rs 200/- to 500/- each time.'],
+  ['9',  'Ragging in any form', 'Matter will be reported to Proctorial Board.'],
+  ['10', 'Refusal or resistance to check bags at Entry Gate in case asked by Hostel Administration', 'Fine of Rs 500/-'],
+  ['11', 'Public exhibition of affections / obscene / lecherous conduct', '1st time  Rs 1,500/-\n2nd time  Rs 2,500/- and Strict disciplinary action will be taken.'],
+  ['12', 'Disturbance of CCTV Camera', 'Rs 2,500/- each time.'],
+  ['13', 'Going on terrace or roof top of the hostel', '1st time  Rs 1,000/-\n2nd time  Rs 2,500/- and strict disciplinary action will be taken.'],
+  ['14', 'Playing outdoor games such as cricket, football, volleyball etc. in the inter lawn, wings, galleries, or any other place in the premises of the hostel', '1st time  Rs 1,000/-\n2nd time  Rs 2,500/- and strict disciplinary action will be taken.'],
+  ['15', 'Use of motorised vehicle in the hostel premises are strictly banned for the students. Any student not obeying the same will be severely punished and may be terminated even from the hostel', 'As per section E (37) of Hostel Manual.'],
+  ['16', 'Changing of room / hostel without permission', 'Rs 1,000/-\nStrict disciplinary action will be taken.'],
+  ['17', 'Scribbling on door or wall of hostel room', 'Rs 2,500/- and strict disciplinary action will be taken.'],
+  ['18', 'Mess Utensils found in room', '1st time  Rs 500/-\n2nd time  Rs 1,000/- and strict disciplinary action will be taken.'],
+  ['19', 'Cooking in room', '1st time  Rs 1,000/-\n2nd time  Rs 2,500/- and strict disciplinary action will be taken.'],
 ];
 
 export default function HostelRulesPage() {
@@ -171,6 +179,7 @@ export default function HostelRulesPage() {
 
   return (
     <Layout>
+      <CraneCollapse>
       <style>{CSS}</style>
 
       {/* TITLE */}
@@ -266,32 +275,35 @@ export default function HostelRulesPage() {
         {/* FINE TABLE — dramatically oversized headings, tiny data */}
         <div style={{ border:'5px outset #cc0000', marginBottom:'30px', boxShadow:'6px 6px 0 #000' }}>
           <div style={{ background:'linear-gradient(90deg,#cc0000,#880000,#cc0000)', color:'#ffff00', fontFamily:'Impact,fantasy', fontSize:'20px', letterSpacing:'4px', textTransform:'uppercase', padding:'12px 14px', borderBottom:'3px solid #000', textAlign:'center', textShadow:'2px 2px 0 #000' }}>
-            💰 SCHEDULE OF FINES AND PENALTIES 💰
+            💰 FINES FOR ACT OF INDISCIPLINES 💰
           </div>
           <div style={{ padding:'16px', background:'#fff8f8' }}>
             <p style={{ fontFamily:'Times New Roman,serif', fontSize:'11px', color:'#666', fontStyle:'italic', marginBottom:'14px' }}>
-              The following fines may be levied at the discretion of the Hostel Warden or Disciplinary Committee. The list is not exhaustive.
-              Fines are in addition to any other disciplinary action that may be taken.
+              The following fines may be levied at the discretion of the Hostel Warden or Disciplinary Committee.
+              * The list is not limited to only these acts of indiscipline.
             </p>
             <div style={{ overflowX:'auto' }}>
               <table className="hr-fine-table" style={{ minWidth:'700px' }}>
                 <thead>
                   <tr>
-                    <th>Violation</th>
-                    <th>Fine / Penalty</th>
-                    <th>Frequency</th>
+                    <th style={{ width:'40px' }}>S.No</th>
+                    <th>Acts of Indiscipline *</th>
+                    <th style={{ minWidth:'260px' }}>Punishment / Fine</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {FINE_TABLE.map(([viol,fine,freq],i)=>(
-                    <tr key={i}>
-                      <td style={{ fontFamily: i%3===0?'Arial Black,sans-serif':i%3===1?'Courier New,monospace':'Times New Roman,serif', fontSize:'11px', color: i<2?'#cc0000':'#333', fontWeight: i<2?'bold':'normal' }}>{viol}</td>
-                      <td style={{ fontFamily: i%2===0?'Courier New,monospace':'Arial,sans-serif', fontSize: i<2?'13px':'11px', color: i<2?'#cc0000':'#333', fontWeight: i<2?'bold':'normal' }}>{fine}</td>
-                      <td style={{ fontFamily:'Courier New,monospace', fontSize:'10px', textAlign:'center', color:'#666', fontStyle:'italic' }}>{freq}</td>
+                  {FINE_TABLE.map(([sno, viol, fine], i) => (
+                    <tr key={sno}>
+                      <td style={{ textAlign:'center', fontFamily:'Arial Black,sans-serif', fontSize:'13px', color:'#cc0000', fontWeight:'bold' }}>{sno}</td>
+                      <td style={{ fontFamily: i%3===0?'Times New Roman,serif':i%3===1?'Arial,sans-serif':'Courier New,monospace', fontSize:'11px', color:'#333', lineHeight:1.6 }}>{viol}</td>
+                      <td style={{ fontFamily:'Courier New,monospace', fontSize:'11px', color: i<2?'#cc0000':i===4||i===5?'#880000':'#003580', fontWeight: i<4?'bold':'normal', lineHeight:1.7, whiteSpace:'pre-line' }}>{fine}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div style={{ marginTop:'10px', fontFamily:'Times New Roman,serif', fontSize:'10px', color:'#888', fontStyle:'italic' }}>
+              * The list is not limited to only these acts of indiscipline.
             </div>
           </div>
         </div>
@@ -332,6 +344,7 @@ export default function HostelRulesPage() {
           <span style={{ animation:'hr-blink 1.5s step-end infinite' }}>⚠ Rules are strictly enforced ⚠</span>
         </div>
       </div>
+      </CraneCollapse>
     </Layout>
   );
 }

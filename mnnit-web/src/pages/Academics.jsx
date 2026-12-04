@@ -1,40 +1,42 @@
 import React from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import { Link } from 'react-router-dom';
 
-const Academics = () => {
-  const ugPrograms = [
-    'B.Tech. in Biotechnology',
-    'B.Tech. in Chemical Engineering',
-    'B.Tech. in Civil Engineering',
-    'B.Tech. in Computer Science & Engineering',
-    'B.Tech. in Electrical Engineering',
-    'B.Tech. in Electronics & Communication Engineering',
-    'B.Tech. in Mechanical Engineering',
-    'B.Tech. in Production & Industrial Engineering',
-    'B.Tech. in Engineering & Computational Mechanics',
-    'B.Tech. in Materials Engineering',
-  ];
+const ugPrograms = [
+  'B.Tech. in Biotechnology',
+  'B.Tech. in Chemical Engineering',
+  'B.Tech. in Civil Engineering',
+  'B.Tech. in Computer Science & Engineering',
+  'B.Tech. in Electrical Engineering',
+  'B.Tech. in Electronics & Communication Engineering',
+  'B.Tech. in Mechanical Engineering',
+  'B.Tech. in Production & Industrial Engineering',
+  'B.Tech. in Engineering & Computational Mechanics',
+  'B.Tech. in Materials Engineering',
+];
 
-  const pgPrograms = [
-    'M.Tech. in various specializations (23 programmes)',
-    'M.B.A. — School of Management Studies',
-    'M.C.A. — Computer Applications',
-    'M.Sc. — Mathematics & Scientific Computing',
-    'Ph.D. — All Departments',
-  ];
+const pgPrograms = [
+  'M.Tech. in various specializations (23 programmes)',
+  'M.B.A. — School of Management Studies',
+  'M.C.A. — Computer Applications',
+  'M.Sc. — Mathematics & Scientific Computing',
+  'Ph.D. — All Departments',
+];
 
-  return (
-    <Layout>
+const Academics = () => (
+  <Layout>
+    <CraneCollapse>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
         <div style={{ display: 'flex', gap: '16px' }}>
+
           {/* Sidebar */}
           <div style={{ width: '200px', flexShrink: 0 }}>
             <div style={{ border: '1px solid #ccc' }}>
               <div className="section-heading">Academics</div>
               {[
                 ['Senate', '/academic/senate'],
-                ['Academic Portal', '/academic/portal'],
+                ['Academic Portal', '/academic-portal'],
                 ['Academic Calendar', '/academic/calendar'],
                 ['UG Programme', '/academic/ug'],
                 ['PG Programme', '/academic/pg'],
@@ -119,18 +121,15 @@ const Academics = () => {
               <span style={{ fontSize: '20px' }}>📚</span>
               <span>
                 <strong>Course Catalogue (Chaos Edition):</strong>{' '}
-                <a href="/academic/courses" style={{ color: '#cc0000', fontWeight: 'bold' }}>
-                  Browse all courses →
-                </a>
-                {'  '}
-                <span style={{ fontSize: '10px', color: '#888' }}>(Warning: filters may not work as expected)</span>
+                <a href="/academic/courses" style={{ color: '#cc0000', fontWeight: 'bold' }}>Browse all courses →</a>
+                <span style={{ fontSize: '10px', color: '#888', marginLeft: '6px' }}>(Warning: filters may not work as expected)</span>
               </span>
             </div>
           </div>
         </div>
       </div>
-    </Layout>
-  );
-};
+    </CraneCollapse>
+  </Layout>
+);
 
 export default Academics;

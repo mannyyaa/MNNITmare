@@ -1,5 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import ShufflingSidebar from '../components/ShufflingSidebar.jsx';
 
 /* ── 15-puzzle (4×4 sliding tile) ──────────────────────────
@@ -56,6 +57,7 @@ const BoardOfGovernors = () => {
 
   return (
     <Layout>
+      <CraneCollapse>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
         <div style={{ display: 'flex', gap: '16px' }}>
           <ShufflingSidebar />
@@ -131,6 +133,7 @@ const BoardOfGovernors = () => {
           </div>
         </div>
       </div>
+      </CraneCollapse>
     </Layout>
   );
 };

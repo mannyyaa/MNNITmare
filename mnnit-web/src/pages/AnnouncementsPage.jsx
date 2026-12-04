@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 
 /* ── Seed notices for the "100 duplicates" view ── */
 const SEED_NOTICES = [
@@ -70,6 +71,7 @@ export default function AnnouncementsPage() {
 
   return (
     <Layout>
+      <CraneCollapse>
       <div className="mnnit-container" style={{ padding: '20px 10px 40px' }}>
         {/* Heading */}
         <div style={{ background: '#35b0bd', color: '#fff', padding: '10px 16px', marginBottom: '20px', borderRadius: '4px 4px 0 0' }}>
@@ -187,6 +189,7 @@ export default function AnnouncementsPage() {
           </div>
         )}
       </div>
+      </CraneCollapse>
     </Layout>
   );
 }

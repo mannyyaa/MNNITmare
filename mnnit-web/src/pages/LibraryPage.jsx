@@ -7,6 +7,7 @@ import React, {
   useState, useEffect, useRef, useCallback,
 } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 
 /* ═══════════════════════════════════════════════════════
    GLOBAL KEYFRAMES
@@ -856,6 +857,7 @@ export default function LibraryPage() {
 
   return (
     <Layout showBreadcrumb={false}>
+      <CraneCollapse>
       <style>{LIB_STYLES}</style>
 
       {/* Page heading */}
@@ -874,6 +876,7 @@ export default function LibraryPage() {
           <LibraryFeatures onReset={() => setVerified(false)} />
         </div>
       )}
+      </CraneCollapse>
     </Layout>
   );
 }

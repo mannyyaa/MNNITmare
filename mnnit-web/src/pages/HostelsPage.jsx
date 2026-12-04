@@ -5,6 +5,7 @@
  */
 import React, { useState } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import { Link } from 'react-router-dom';
 
 /* ── REAL MNNIT HOSTEL DATA ───────────────────────────────── */
@@ -108,6 +109,7 @@ export default function HostelsPage() {
 
   return (
     <Layout>
+      <CraneCollapse>
       <style>{CSS}</style>
 
       {/* ── RAINBOW TITLE ── */}
@@ -454,6 +456,7 @@ export default function HostelsPage() {
           <span style={{ animation:'hs-blink 1.5s step-end infinite' }}>★ Page under construction ★</span>
         </div>
       </div>
+      </CraneCollapse>
     </Layout>
   );
 }

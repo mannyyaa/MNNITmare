@@ -5,6 +5,7 @@
  */
 import React, { useState } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import { Link } from 'react-router-dom';
 
 /* ── REAL ROOM TYPE DATA ──────────────────────────────────── */
@@ -82,6 +83,7 @@ export default function HostelStructurePage() {
 
   return (
     <Layout>
+      <CraneCollapse>
       <style>{CSS}</style>
 
       {/* TITLE — garish gradient */}
@@ -379,6 +381,7 @@ export default function HostelStructurePage() {
           <span style={{ animation:'hs-blink 1.5s step-end infinite' }}>⚠ Floor plan images loading...</span>
         </div>
       </div>
+      </CraneCollapse>
     </Layout>
   );
 }

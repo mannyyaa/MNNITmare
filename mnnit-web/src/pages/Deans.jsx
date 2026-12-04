@@ -1,5 +1,6 @@
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import ShufflingSidebar from '../components/ShufflingSidebar.jsx';
 
 /* ── Data ─────────────────────────────────────────────────── */
@@ -145,6 +146,7 @@ export default function Deans() {
 
   return (
     <Layout>
+      <CraneCollapse>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
         <div style={{ display: 'flex', gap: '16px' }}>
           <ShufflingSidebar />
@@ -236,6 +238,7 @@ export default function Deans() {
           </div>
         </div>
       </div>
+      </CraneCollapse>
     </Layout>
   );
 }

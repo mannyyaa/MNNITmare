@@ -1,5 +1,6 @@
 ﻿import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Layout from '../components/Layout.jsx';
+import CraneCollapse from '../components/CraneCollapse.jsx';
 import ShufflingSidebar from '../components/ShufflingSidebar.jsx';
 
 /* ── The actual content — laid out normally inside the zoomed frame ── */
@@ -141,6 +142,7 @@ function MagnifierFrame() {
 
 const VisionMission = () => (
   <Layout>
+      <CraneCollapse>
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '20px 10px' }}>
       <div style={{ display: 'flex', gap: '16px' }}>
         <ShufflingSidebar />
@@ -159,7 +161,8 @@ const VisionMission = () => (
         </div>
       </div>
     </div>
-  </Layout>
+      </CraneCollapse>
+    </Layout>
 );
 
 export default VisionMission;
