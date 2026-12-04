@@ -20,7 +20,7 @@ const DisclaimerBanner = () => {
     }}>
       <span>
         ⚠️ <strong>Unofficial replica</strong> for a UI/UX competition. Not affiliated with MNNIT.
-        Official site: <a href="https://www.mnnit.ac.in" target="_blank" rel="noreferrer" style={{ color: '#c00', fontWeight: 'bold' }}>www.mnnit.ac.in</a>
+        Official site: <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" target="_blank" rel="noreferrer" style={{ color: '#c00', fontWeight: 'bold' }}>www.mnnit.ac.in</a>
       </span>
       <button
         onClick={() => setDismissed(true)}
