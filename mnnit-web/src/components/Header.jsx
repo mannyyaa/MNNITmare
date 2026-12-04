@@ -36,16 +36,22 @@ const Header = () => {
                 e.target.nextElementSibling.style.display = 'flex';
               }}
             />
+            {/* SVG fallback emblem */}
             <div style={{
-              display: 'none', width: '70px', height: '70px', borderRadius: '50%',
-              border: '3px solid #555', alignItems: 'center', justifyContent: 'center',
-              flexDirection: 'column', background: '#f9f9f9',
+              display: 'none',
+              width: '70px', height: '70px',
+              borderRadius: '50%',
+              border: '3px solid #555',
+              alignItems: 'center', justifyContent: 'center',
+              flexDirection: 'column',
+              background: '#f9f9f9',
             }}>
               <div style={{ fontSize: '8px', color: '#333', textAlign: 'center', fontWeight: 'bold', lineHeight: 1.2 }}>
                 MNNIT
               </div>
             </div>
 
+            {/* "MNNIT ALLAHABAD" bold wordmark */}
             <div style={{ lineHeight: 1.1 }}>
               <div style={{ fontSize: '28px', fontWeight: '900', color: '#333', letterSpacing: '-0.01em', fontFamily: 'Arial Black, Arial, sans-serif' }}>
                 MNNIT

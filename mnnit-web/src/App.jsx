@@ -10,6 +10,7 @@ import Departments from './pages/Departments.jsx';
 import Contact from './pages/Contact.jsx';
 import AcademicCalendar from './pages/AcademicCalendar.jsx';
 import AcademicPortal from './pages/AcademicPortal.jsx';
+import AcademicMaze from './pages/AcademicMaze.jsx';
 import AnnouncementsPage from './pages/AnnouncementsPage.jsx';
 import LibraryPage from './pages/LibraryPage.jsx';
 import ChaosCourses from './pages/ChaosCourses.jsx';
@@ -59,6 +60,9 @@ function App() {
         {/* Academic */}
         <Route path="/academic" element={<Academics />} />
         <Route path="/academic/calendar" element={<AcademicCalendar />} />
+        <Route path="/academic/ug" element={<AcademicMaze />} />
+        <Route path="/academic/pg" element={<AcademicMaze />} />
+        <Route path="/academic/phd" element={<AcademicMaze />} />
         <Route path="/academic/courses" element={<ChaosCourses />} />
         <Route path="/academic/*" element={<PlaceholderPage />} />
 
